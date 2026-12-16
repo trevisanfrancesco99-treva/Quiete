@@ -8,21 +8,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Quiete Lab" />
-  <title>Quiete Lab v3</title>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23041019'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%2338bdf8' stroke-width='6' opacity='0.35'/%3E%3Cpath d='M36 90h14M60 66v48M80 46v88M100 60v60M120 52v76M144 90h-14' stroke='%2322d3ee' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>Quiete Lab v4</title>
   <style>
     :root {
       color-scheme: dark;
       --bg-black: #000000;
-      --bg-deep: #06131c;
-      --bg-mid: #091d2b;
-      --surface: rgba(11, 31, 46, 0.78);
-      --surface-solid: #0a1c29;
+      --bg-deep: #05111a;
+      --surface: rgba(10, 29, 43, 0.82);
+      --surface-solid: #091a26;
       --border: rgba(56, 189, 248, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.45);
+      --border-strong: rgba(56, 189, 248, 0.48);
       --text: #e6f2f8;
       --text-muted: #8fa6b8;
       --cyan: #38bdf8;
-      --cyan-bright: #22d3ee;
       --teal: #2dd4bf;
       --amber: #f59e0b;
       --rose: #fb7185;
@@ -38,7 +37,7 @@
       -webkit-user-select: none;
     }
 
-    input[type="text"] {
+    input[type="text"], textarea {
       user-select: text;
       -webkit-user-select: text;
     }
@@ -56,16 +55,16 @@
     }
 
     body {
-      background: linear-gradient(180deg, #000000 0px, #040d14 96px, #06131c 220px, #040d14 100%);
+      background: linear-gradient(180deg, #000000 0px, #030b11 92px, #05111a 220px, #030b11 100%);
     }
 
-    /* ==================== HEADER (SOLID BLACK TOP EDGE FOR iOS) ==================== */
+    /* ==================== HEADER (PURE BLACK TOP EDGE FOR iOS) ==================== */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
       padding: calc(10px + var(--safe-top)) 16px 12px;
-      background: linear-gradient(180deg, #000000 0%, #000000 45%, #06131c 100%);
+      background: linear-gradient(180deg, #000000 0%, #000000 48%, #05111a 100%);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
@@ -74,17 +73,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
     .brand-icon {
       width: 34px;
       height: 34px;
       border-radius: 50%;
+      flex-shrink: 0;
       background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.35), rgba(10, 32, 48, 0.95));
       border: 1px solid rgba(56, 189, 248, 0.45);
       display: flex;
@@ -103,11 +104,15 @@
       margin: 1px 0 0;
       font-size: 11px;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .header-actions {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
     .pill-btn {
       font-size: 11px;
@@ -123,7 +128,7 @@
     }
     .pill-btn.active {
       color: var(--teal);
-      border-color: rgba(45, 212, 191, 0.5);
+      border-color: rgba(45, 212, 191, 0.55);
       background: rgba(45, 212, 191, 0.14);
     }
     .badge-amber {
@@ -147,7 +152,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.2s ease;
+      transition: transform 0.14s ease;
     }
     .icon-btn:active { transform: scale(0.92); }
 
@@ -172,9 +177,24 @@
     .section-sub {
       font-size: 12px;
       color: var(--text-muted);
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       line-height: 1.45;
     }
+
+    .recovery-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #ccfbf1;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+    .recovery-banner.show { display: flex; }
 
     /* ==================== CARDS & CONTROLS ==================== */
     .card {
@@ -294,12 +314,13 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 8px 5px;
+      padding: 8px 4px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.15s ease;
+      text-align: center;
     }
     .seg-btn.active {
       background: rgba(56, 189, 248, 0.22);
@@ -309,6 +330,34 @@
     .seg-btn.active-amber {
       background: rgba(245, 158, 11, 0.22);
       border-color: rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+    }
+
+    .preset-q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .q-chip {
+      border: 1px solid var(--border);
+      background: rgba(3, 10, 16, 0.78);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 7px 2px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+    .q-chip span { font-size: 9px; opacity: 0.78; font-weight: 500; }
+    .q-chip.active {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(245, 158, 11, 0.55);
       color: #fde68a;
     }
 
@@ -370,17 +419,28 @@
       margin-top: 5px;
       opacity: 0.85;
     }
-    .orb-tag {
+    .orb-tags {
+      display: flex;
+      gap: 4px;
       margin-top: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .orb-tag {
       font-size: 9px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 2px 7px;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
       border-radius: 999px;
       background: rgba(245, 158, 11, 0.2);
       color: #fcd34d;
       border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .orb-tag.cyan {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.42);
     }
     .orb-new {
       border: 2px dashed rgba(56, 189, 248, 0.4);
@@ -417,14 +477,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 11px 6px;
+      padding: 10px 5px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: rgba(9, 26, 38, 0.8);
       color: #cbd5e1;
       cursor: pointer;
       transition: all 0.15s ease;
-      min-height: 74px;
+      min-height: 76px;
     }
     .sound-tile:active { transform: scale(0.95); }
     .sound-tile.active {
@@ -443,23 +503,28 @@
       color: var(--cyan);
     }
     .sound-tile .tile-name {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 500;
       text-align: center;
       line-height: 1.15;
     }
-    .tile-cal {
+    .tile-badge {
       position: absolute;
-      top: 5px;
-      right: 5px;
-      font-size: 8px;
+      top: 4px;
+      right: 4px;
+      font-size: 7.5px;
       font-weight: 700;
       text-transform: uppercase;
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 999px;
       background: rgba(245, 158, 11, 0.2);
       color: #fcd34d;
       border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .tile-badge.teal {
+      background: rgba(45, 212, 191, 0.18);
+      color: #5eead4;
+      border-color: rgba(45, 212, 191, 0.4);
     }
 
     .layer-card {
@@ -514,7 +579,7 @@
     .canvas-box {
       position: relative;
       width: 100%;
-      height: 120px;
+      height: 126px;
       border-radius: 12px;
       overflow: hidden;
       background: #02080d;
@@ -534,7 +599,7 @@
       justify-content: space-between;
       font-size: 9px;
       font-family: ui-monospace, monospace;
-      color: rgba(148, 163, 184, 0.7);
+      color: rgba(148, 163, 184, 0.72);
       pointer-events: none;
     }
     .nudge-grid {
@@ -549,32 +614,18 @@
       gap: 8px;
       margin: 6px 0 12px;
     }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: #cbd5e1;
-      margin: 8px 0 12px;
-      cursor: pointer;
-    }
-    .check-row input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--cyan);
-    }
     .info-box {
-      background: rgba(3, 10, 16, 0.65);
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      border-radius: 10px;
-      padding: 9px 11px;
+      background: rgba(3, 10, 16, 0.68);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 11px;
+      padding: 10px 11px;
       font-size: 11.5px;
       color: #cbd5e1;
-      line-height: 1.45;
+      line-height: 1.48;
       margin-top: 10px;
     }
 
-    /* ==================== TAB 4: ESPORTA ==================== */
+    /* ==================== TAB 4: ESPORTA & BACKUP ==================== */
     .progress-track {
       width: 100%;
       height: 8px;
@@ -594,6 +645,26 @@
       height: 40px;
       border-radius: 10px;
       margin: 8px 0 12px;
+    }
+    .backup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .json-area {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #030a10;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 8px;
     }
 
     /* ==================== BOTTOM DOCK ==================== */
@@ -758,24 +829,19 @@
       font-size: 56px;
       font-weight: 200;
       letter-spacing: 0.08em;
-      color: rgba(148, 163, 184, 0.25);
+      color: rgba(148, 163, 184, 0.24);
       font-family: ui-monospace, SFMono-Regular, monospace;
     }
     .oled-timer {
       margin-top: 8px;
       font-size: 13px;
-      color: rgba(56, 189, 248, 0.3);
+      color: rgba(56, 189, 248, 0.28);
       font-family: ui-monospace, monospace;
     }
-    .oled-exit {
-      margin-top: 48px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      background: transparent;
-      color: rgba(148, 163, 184, 0.34);
-      font-size: 12px;
-      cursor: pointer;
+    .oled-hint {
+      margin-top: 52px;
+      font-size: 11px;
+      color: rgba(148, 163, 184, 0.24);
     }
 
     #toast {
@@ -838,10 +904,16 @@
   <!-- ==================== MAIN ==================== -->
   <main>
 
+    <!-- Recovery Banner -->
+    <div id="recoveryBanner" class="recovery-banner">
+      <span id="recoveryText">Recuperati mix salvati dalla versione precedente.</span>
+      <button id="btnCloseRecovery" class="btn btn-xs">OK</button>
+    </div>
+
     <!-- TAB 1: SUONI -->
     <section id="tab-suoni" class="tab-panel active">
       <h2 class="section-title">I tuoi Paesaggi Sonori</h2>
-      <p class="section-sub">Tocca una bolla per avviare o mettere in pausa. Sintesi procedurale in tempo reale.</p>
+      <p class="section-sub">Tocca una bolla per avviare o mettere in pausa. Sintesi procedurale 100% locale.</p>
       <div id="orbGrid" class="orb-grid"></div>
     </section>
 
@@ -849,7 +921,7 @@
     <section id="tab-mixer" class="tab-panel">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
         <div class="seg-group" style="flex:1;">
-          <button id="catTerap" class="seg-btn active">Terapeutici (12)</button>
+          <button id="catTerap" class="seg-btn active">Terapeutici (16)</button>
           <button id="catNatura" class="seg-btn">Natura &amp; ASMR (7)</button>
         </div>
         <button id="btnOpenSave" class="btn btn-primary btn-sm">Salva</button>
@@ -885,16 +957,29 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h3 class="card-title">1. Trova la tua Frequenza (Test Uditivo)</h3>
-            <p style="margin:2px 0 0; font-size:11px; color:var(--text-muted);">Cerca il tono che coincide col tuo fischio.</p>
+            <h3 class="card-title">1. Ricerca Frequenza Acufene</h3>
+            <p style="margin:2px 0 0; font-size:11px; color:var(--text-muted);">Abbassa automaticamente il mix durante il test.</p>
           </div>
           <button id="btnFinderToggle" class="btn btn-primary btn-sm">Avvia Test</button>
         </div>
 
-        <label class="check-row">
-          <input id="chkPauseDuringTest" type="checkbox" />
-          <span>Metti in pausa il mix durante il test</span>
-        </label>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:10px;">
+          <div>
+            <div class="slider-label" style="margin-bottom:4px;"><span>Orecchio</span></div>
+            <div class="seg-group">
+              <button data-ear="-1" class="seg-btn ear-btn">Sin</button>
+              <button data-ear="0" class="seg-btn ear-btn active">Entr</button>
+              <button data-ear="1" class="seg-btn ear-btn">Des</button>
+            </div>
+          </div>
+          <div>
+            <div class="slider-label" style="margin-bottom:4px;"><span>Onda Test</span></div>
+            <div class="seg-group">
+              <button data-twave="sine" class="seg-btn twave-btn active">Sinusoide</button>
+              <button data-twave="band" class="seg-btn twave-btn">Banda</button>
+            </div>
+          </div>
+        </div>
 
         <div class="slider-row">
           <div class="slider-label">
@@ -905,10 +990,10 @@
         </div>
 
         <div class="nudge-grid">
-          <button data-nudge="-100" class="btn btn-xs nudge-btn">-100 Hz</button>
+          <button data-nudge="-50" class="btn btn-xs nudge-btn">-50 Hz</button>
           <button data-nudge="-10" class="btn btn-xs nudge-btn">-10 Hz</button>
           <button data-nudge="10" class="btn btn-xs nudge-btn">+10 Hz</button>
-          <button data-nudge="100" class="btn btn-xs nudge-btn">+100 Hz</button>
+          <button data-nudge="50" class="btn btn-xs nudge-btn">+50 Hz</button>
         </div>
 
         <div class="octave-grid">
@@ -916,21 +1001,12 @@
           <button id="btnOctUp" class="btn btn-xs">Test Ottava ×2</button>
         </div>
 
-        <div style="margin-bottom:10px;">
-          <div class="slider-label" style="margin-bottom:4px;"><span>Orecchio Test</span></div>
-          <div class="seg-group">
-            <button data-ear="-1" class="seg-btn ear-btn">Sinistra</button>
-            <button data-ear="0" class="seg-btn ear-btn active">Entrambe</button>
-            <button data-ear="1" class="seg-btn ear-btn">Destra</button>
-          </div>
-        </div>
-
         <div class="slider-row">
           <div class="slider-label">
             <span>Volume Test (Sicuro)</span>
-            <span id="valFinderVol" class="slider-val">15%</span>
+            <span id="valFinderVol" class="slider-val">14%</span>
           </div>
-          <input id="ctrlFinderVol" type="range" min="2" max="50" value="15" />
+          <input id="ctrlFinderVol" type="range" min="2" max="45" value="14" />
         </div>
 
         <button id="btnApplyFinder" class="btn btn-amber btn-full" style="margin-top:8px;">
@@ -938,29 +1014,47 @@
         </button>
       </div>
 
-      <!-- Card 2: Master Notch / Focus -->
+      <!-- Card 2: Surgical Master Notch / Focus -->
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">2. Filtro Master (Notch / Focus)</h3>
+          <h3 class="card-title">2. Filtro Master (Notch Chirurgico / Focus)</h3>
         </div>
 
-        <div class="seg-group" style="margin-bottom:10px;">
+        <div class="seg-group" style="margin-bottom:12px;">
           <button data-fmode="off" class="seg-btn fmode-btn active">Spento</button>
           <button data-fmode="notch" class="seg-btn fmode-btn">Notch (Buco)</button>
-          <button data-fmode="focus" class="seg-btn fmode-btn">Focus (Enfasi)</button>
+          <button data-fmode="focus" class="seg-btn fmode-btn">Focus (Picco)</button>
         </div>
 
-        <div id="bwBox">
-          <div class="slider-label" style="margin-bottom:4px;"><span>Ampiezza Banda</span></div>
-          <div class="seg-group">
-            <button data-bw="0.5" class="seg-btn bw-btn">Stretto (0.5 ott.)</button>
-            <button data-bw="1.0" class="seg-btn bw-btn active">Standard (1 ott.)</button>
-            <button data-bw="1.5" class="seg-btn bw-btn">Ampio (1.5 ott.)</button>
+        <div id="filterControlsWrap">
+          <div class="slider-label" style="margin-bottom:5px;"><span>Larghezza Rapida</span></div>
+          <div class="preset-q-grid">
+            <button data-q="1.4" class="q-chip">Largo<span>1 ott</span></button>
+            <button data-q="2.9" class="q-chip">Standard<span>½ ott</span></button>
+            <button data-q="5.8" class="q-chip">Stretto<span>¼ ott</span></button>
+            <button data-q="11.5" class="q-chip">Chirurg.<span>⅛ ott</span></button>
+            <button data-q="22.0" class="q-chip">Laser<span>1/16</span></button>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>Precisione Continua (Q)</span>
+              <span id="valFilterQ" class="slider-val" style="color:var(--amber);">Q 2.9</span>
+            </div>
+            <input id="ctrlFilterQ" type="range" min="10" max="300" value="29" />
+          </div>
+
+          <div id="notchDepthRow" style="margin-top:10px;">
+            <div class="slider-label" style="margin-bottom:4px;"><span>Profondità Notch</span></div>
+            <div class="seg-group">
+              <button data-stages="1" class="seg-btn stage-btn">Standard (1 stadio)</button>
+              <button data-stages="2" class="seg-btn stage-btn active">Profondo (2 stadi)</button>
+            </div>
           </div>
         </div>
 
         <div id="filterExplain" class="info-box">
-          Filtro spento: il suono esce in modo lineare su tutte le frequenze.
+          Filtro spento: il suono esce lineare su tutte le frequenze.
         </div>
       </div>
 
@@ -971,7 +1065,7 @@
           <button id="btnResetEq" class="btn btn-xs">Reset</button>
         </div>
         <div class="slider-row">
-          <div class="slider-label"><span>Bassi (150 Hz)</span><span id="valEqLow" class="slider-val">0 dB</span></div>
+          <div class="slider-label"><span>Bassi (180 Hz)</span><span id="valEqLow" class="slider-val">0 dB</span></div>
           <input id="ctrlEqLow" type="range" min="-12" max="12" value="0" />
         </div>
         <div class="slider-row">
@@ -985,31 +1079,32 @@
       </div>
     </section>
 
-    <!-- TAB 4: ESPORTA -->
+    <!-- TAB 4: ESPORTA & BACKUP -->
     <section id="tab-esporta" class="tab-panel">
-      <h2 class="section-title">Esporta Loop Infinito (.WAV)</h2>
-      <p class="section-sub">Renderizza offline il mix attivo con crossfade di 3 secondi a potenza costante per un loop senza scatti a schermo spento.</p>
+      <h2 class="section-title">Esporta Loop &amp; Backup</h2>
+      <p class="section-sub">Renderizza il mix attivo in .WAV a loop infinito o metti al sicuro tutti i tuoi preset personalizzati.</p>
 
+      <!-- WAV Exporter -->
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">Mix: <span id="exportMixName" style="color:var(--cyan);">Notte Profonda</span></h3>
+          <h3 class="card-title">Esporta .WAV: <span id="exportMixName" style="color:var(--cyan);">Notte Profonda</span></h3>
         </div>
 
-        <div style="margin-bottom:12px;">
+        <div style="margin-bottom:10px;">
           <div class="slider-label" style="margin-bottom:5px;"><span>Durata traccia</span></div>
           <div class="seg-group">
             <button data-dur="60" class="seg-btn dur-btn">1 min</button>
-            <button data-dur="120" class="seg-btn dur-btn">2 min</button>
             <button data-dur="180" class="seg-btn dur-btn active">3 min</button>
             <button data-dur="300" class="seg-btn dur-btn">5 min</button>
           </div>
         </div>
 
-        <div style="margin-bottom:12px;">
+        <div style="margin-bottom:10px;">
           <div class="slider-label" style="margin-bottom:5px;"><span>Qualità</span></div>
           <div class="seg-group">
-            <button data-sr="22050" class="seg-btn sr-btn">22 kHz (Leggero)</button>
-            <button data-sr="32000" class="seg-btn sr-btn active">32 kHz (HD)</button>
+            <button data-sr="22050" class="seg-btn sr-btn">22 kHz</button>
+            <button data-sr="32000" class="seg-btn sr-btn active">32 kHz</button>
+            <button data-sr="44100" class="seg-btn sr-btn">44.1 kHz</button>
           </div>
         </div>
 
@@ -1037,6 +1132,36 @@
             <button id="btnShareWav" class="btn btn-primary btn-sm">Salva / Condividi .WAV</button>
             <a id="btnDownloadWav" class="btn btn-sm" style="text-decoration:none;" download="QuieteLab.wav">Scarica</a>
           </div>
+        </div>
+      </div>
+
+      <!-- Backup & Restore -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Backup &amp; Ripristino Mix</h3>
+          <span id="backupCountBadge" style="font-size:11px; color:var(--teal); font-family:monospace;">0 mix</span>
+        </div>
+        <p style="font-size:11.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.45;">
+          Salva i tuoi mix personalizzati e la tua frequenza Notch in un file JSON, oppure recupera automaticamente i preset dalle versioni precedenti.
+        </p>
+
+        <div class="backup-grid">
+          <button id="btnExportJson" class="btn btn-primary btn-sm">Esporta Backup (.json)</button>
+          <button id="btnCopyJson" class="btn btn-sm">Copia codice Backup</button>
+        </div>
+
+        <button id="btnScanLegacy" class="btn btn-amber btn-sm btn-full" style="margin-bottom:12px;">
+          Scansiona vecchi preset in memoria
+        </button>
+
+        <div style="border-top:1px solid var(--border); padding-top:10px;">
+          <div class="slider-label" style="margin-bottom:6px;"><span>Importa Backup (file .json o testo)</span></div>
+          <textarea id="importJsonText" class="json-area" placeholder="Incolla qui il codice JSON di backup oppure usa il pulsante Carica file..."></textarea>
+          <div class="backup-grid" style="margin-bottom:0;">
+            <button id="btnImportText" class="btn btn-sm">Importa dal testo</button>
+            <button id="btnImportFileBtn" class="btn btn-sm">Carica file .json</button>
+          </div>
+          <input id="importFileInput" type="file" accept=".json,application/json,text/plain" style="display:none;" />
         </div>
       </div>
     </section>
@@ -1120,7 +1245,7 @@
     <div class="modal-sheet">
       <h3 class="card-title" style="font-size:15px;">Salva come Paesaggio</h3>
       <p style="font-size:12px; color:var(--text-muted); margin:4px 0 0;">Comparirà come bolla nella scheda Suoni.</p>
-      <input id="inputMixName" class="text-input" type="text" maxlength="26" placeholder="Es. Pioggia & Orbita" />
+      <input id="inputMixName" class="text-input" type="text" maxlength="28" placeholder="Es. Seta & Pioggia" />
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <button id="btnCancelSave" class="btn">Annulla</button>
         <button id="btnConfirmSave" class="btn btn-primary">Salva</button>
@@ -1128,11 +1253,11 @@
     </div>
   </div>
 
-  <!-- ==================== OLED NIGHT OVERLAY ==================== -->
+  <!-- ==================== OLED NIGHT OVERLAY (DOUBLE TAP TO EXIT) ==================== -->
   <div id="oledOverlay">
     <div id="oledClock" class="oled-clock">00:00</div>
     <div id="oledTimer" class="oled-timer"></div>
-    <button id="btnExitOled" class="oled-exit">Tocca qui per uscire</button>
+    <div class="oled-hint">Doppio tocco sullo schermo per uscire</div>
   </div>
 
   <div id="toast"></div>
@@ -1148,7 +1273,6 @@
       if ('audioSession' in navigator) {
         try { navigator.audioSession.type = 'playback'; } catch (_) {}
       }
-      // Valid 1-second silent 8kHz mono PCM WAV
       const sr = 8000, n = sr, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
       const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
       ws(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
@@ -1159,13 +1283,16 @@
     };
 
     /* =========================================================================
-       1. ICONS, 19 SOUNDS CATALOG & 8 BUILT-IN PRESETS
+       1. ICONS, 23 SOUNDS CATALOG & 6 CURATED DEFAULT PRESETS
        ========================================================================= */
     const ICONS = {
       bars: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-4M8 17V7M12 20V4M16 17V7M20 14v-4"/></svg>',
       wave: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>',
       spark: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
       chime: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 4"/></svg>',
+      silk: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 16c4-6 8-6 12 0s4 2 6-2M3 10c4-6 8-6 12 0s4 2 6-2"/></svg>',
+      harp: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 4v16M10 6v14M14 9v11M18 12v8M5 4c6 0 11 4 14 8"/></svg>',
+      bowl: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 11a8 8 0 0 0 16 0H4z"/><path d="M8 19h8M12 6V4"/></svg>',
       cr: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="12" cy="18" r="2"/></svg>',
       orbit: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.2"/></svg>',
       target: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>',
@@ -1181,114 +1308,117 @@
     };
 
     const SOUND_CATALOG = [
-      // TERAPEUTICI (12)
-      { id: 'white',    cat: 'terap', name: 'Rumore Bianco',        ico: 'bars',    cal: false },
-      { id: 'pink',     cat: 'terap', name: 'Rumore Rosa',          ico: 'bars',    cal: false },
-      { id: 'brown',    cat: 'terap', name: 'Rumore Marrone',       ico: 'wave',    cal: false },
-      { id: 'violet',   cat: 'terap', name: 'Rumore Viola',         ico: 'spark',   cal: false },
-      { id: 'blue',     cat: 'terap', name: 'Rumore Blu',           ico: 'spark',   cal: false },
-      { id: 'grey',     cat: 'terap', name: 'Rumore Grigio',        ico: 'wave',    cal: false },
-      { id: 'fractal',  cat: 'terap', name: 'Toni Frattali',        ico: 'chime',   cal: false },
-      { id: 'cr_reset', cat: 'terap', name: 'Reset Acustico (CR)',  ico: 'cr',      cal: true  },
-      { id: 'orbit',    cat: 'terap', name: 'Orbita Notch',         ico: 'orbit',   cal: true  },
-      { id: 'band_tin', cat: 'terap', name: 'Banda Acufene',        ico: 'target',  cal: true  },
-      { id: 'crickets', cat: 'terap', name: 'Grilli / Sibilante HF',ico: 'cricket', cal: false },
-      { id: 'binaural', cat: 'terap', name: 'Battimenti Binaurali', ico: 'brain',   cal: false },
+      // TERAPEUTICI (16)
+      { id: 'white',            cat: 'terap', name: 'Rumore Bianco',          ico: 'bars',    badge: null },
+      { id: 'pink',             cat: 'terap', name: 'Rumore Rosa',            ico: 'bars',    badge: null },
+      { id: 'brown',            cat: 'terap', name: 'Rumore Marrone',         ico: 'wave',    badge: null },
+      { id: 'violet',           cat: 'terap', name: 'Rumore Viola',           ico: 'spark',   badge: null },
+      { id: 'blue',             cat: 'terap', name: 'Rumore Blu',             ico: 'spark',   badge: null },
+      { id: 'grey',             cat: 'terap', name: 'Rumore Grigio',          ico: 'wave',    badge: null },
+      { id: 'fractal_tones',    cat: 'terap', name: 'Frattali Zen',           ico: 'chime',   badge: 'FRAT' },
+      { id: 'fractal_pad',      cat: 'terap', name: 'Frattali Seta',          ico: 'silk',    badge: 'FRAT' },
+      { id: 'fractal_harp',     cat: 'terap', name: 'Frattali Arpa',          ico: 'harp',    badge: 'FRAT' },
+      { id: 'fractal_bowls',    cat: 'terap', name: 'Frattali Campane',       ico: 'bowl',    badge: 'FRAT' },
+      { id: 'fractal_targeted', cat: 'terap', name: 'Frattali su Notch',      ico: 'orbit',   badge: 'CAL'  },
+      { id: 'binaural',         cat: 'terap', name: 'Battimenti Binaurali',   ico: 'brain',   badge: null },
+      { id: 'cr_reset',         cat: 'terap', name: 'Reset Acustico CR',      ico: 'cr',      badge: 'CAL'  },
+      { id: 'notch_orbit',      cat: 'terap', name: 'Orbita Notch',           ico: 'orbit',   badge: 'CAL'  },
+      { id: 'tinnitus_band',    cat: 'terap', name: 'Banda Acufene',          ico: 'target',  badge: 'CAL'  },
+      { id: 'crickets_hf',      cat: 'terap', name: 'Grilli / Sibilante HF',  ico: 'cricket', badge: null },
       // NATURA & ASMR (7)
-      { id: 'real_rain',  cat: 'natura', name: 'Pioggia Reale',   ico: 'rain',   cal: false },
-      { id: 'futuristic', cat: 'natura', name: 'Futuristico',     ico: 'sci',    cal: false },
-      { id: 'waves',      cat: 'natura', name: 'Onde del Mare',   ico: 'ocean',  cal: false },
-      { id: 'stream',     cat: 'natura', name: 'Ruscello ASMR',   ico: 'drop',   cal: false },
-      { id: 'fire',       cat: 'natura', name: 'Fuoco ASMR',      ico: 'fire',   cal: false },
-      { id: 'underwater', cat: 'natura', name: 'Sott\'acqua',     ico: 'bubble', cal: false },
-      { id: 'wind',       cat: 'natura', name: 'Vento Notturno',  ico: 'wind',   cal: false }
+      { id: 'rain_real',  cat: 'natura', name: 'Pioggia Reale',   ico: 'rain',   badge: null },
+      { id: 'futuristic', cat: 'natura', name: 'Futuristico',     ico: 'sci',    badge: null },
+      { id: 'waves',      cat: 'natura', name: 'Onde del Mare',   ico: 'ocean',  badge: null },
+      { id: 'stream',     cat: 'natura', name: 'Ruscello ASMR',   ico: 'drop',   badge: null },
+      { id: 'fire',       cat: 'natura', name: 'Fuoco ASMR',      ico: 'fire',   badge: null },
+      { id: 'underwater', cat: 'natura', name: 'Sott\'acqua',     ico: 'bubble', badge: null },
+      { id: 'wind',       cat: 'natura', name: 'Vento Notturno',  ico: 'wind',   badge: null }
     ];
 
+    const VALID_SOUND_IDS = new Set(SOUND_CATALOG.map(s => s.id));
+
     const mkL = (soundId, vol, opts = {}) => ({
-      soundId, vol,
-      hpf: opts.hpf ?? 20,
-      lpf: opts.lpf ?? 16000,
-      q: opts.q ?? 0.7,
-      modMode: opts.modMode ?? 'off',
-      modRate: opts.modRate ?? 0.15,
-      modDepth: opts.modDepth ?? 20,
-      pan: opts.pan ?? 0
+      soundId,
+      vol: clamp(Math.round(vol), 0, 100),
+      hpf: clamp(opts.hpf ?? 20, 20, 8000),
+      lpf: clamp(opts.lpf ?? 18000, 150, 18000),
+      q: clamp(opts.q ?? 0.7, 0.5, 10),
+      modMode: ['off', 'gain', 'filter'].includes(opts.modMode) ? opts.modMode : 'off',
+      modRate: clamp(opts.modRate ?? 0.15, 0.05, 20),
+      modDepth: clamp(opts.modDepth ?? 20, 0, 100),
+      pan: clamp(opts.pan ?? 0, -1, 1)
     });
+
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const logVal = (v, min, max) => Math.exp(Math.log(min) + (Math.log(max) - Math.log(min)) * (v / 1000));
+    const invLog = (val, min, max) => Math.round(((Math.log(clamp(val, min, max)) - Math.log(min)) / (Math.log(max) - Math.log(min))) * 1000);
+    const uidGen = () => 'L' + Math.random().toString(36).slice(2, 8);
+
+    // Exact bandwidth in octaves and Hz from Q
+    const qToOctaves = (Q) => (2 / Math.LN2) * Math.asinh(1 / (2 * Math.max(0.5, Q)));
+    const qToBandHz = (f0, Q) => {
+      const oct = qToOctaves(Q);
+      const factor = Math.pow(2, oct / 2);
+      return { oct, lo: Math.round(f0 / factor), hi: Math.round(f0 * factor) };
+    };
 
     const DEFAULT_PRESETS = [
       {
-        id: 'p-notte', name: 'Notte Profonda', custom: false, badge: null,
-        filter: { mode: 'off', bw: 1.0 },
+        id: 'p-notte', name: 'Notte Profonda', custom: false, tags: [],
+        filter: { mode: 'off', q: 2.9, stages: 2 },
         layers: [
           mkL('brown', 58, { lpf: 1400 }),
-          mkL('real_rain', 64, { hpf: 120, lpf: 11000 }),
-          mkL('fire', 48, { lpf: 9000 })
+          mkL('rain_real', 64, { hpf: 120, lpf: 11500 }),
+          mkL('wind', 38, { lpf: 3800 })
         ]
       },
       {
-        id: 'p-pioggia-frat', name: 'Pioggia & Frattali', custom: false, badge: null,
-        filter: { mode: 'off', bw: 1.0 },
+        id: 'p-zen-rain', name: 'Frattali Zen & Pioggia', custom: false, tags: ['Frattali'],
+        filter: { mode: 'off', q: 2.9, stages: 2 },
         layers: [
-          mkL('real_rain', 66, { hpf: 120, lpf: 11500 }),
-          mkL('fractal', 48, { hpf: 140, lpf: 9000 })
+          mkL('fractal_tones', 52, { hpf: 120, lpf: 9500 }),
+          mkL('rain_real', 64, { hpf: 120, lpf: 11000 })
         ]
       },
       {
-        id: 'p-cr', name: 'Reset Acustico CR', custom: false, badge: 'CR',
-        filter: { mode: 'off', bw: 1.0 },
+        id: 'p-seta', name: 'Seta Notturna', custom: false, tags: ['Frattali'],
+        filter: { mode: 'off', q: 2.9, stages: 2 },
         layers: [
-          mkL('cr_reset', 52),
-          mkL('pink', 38, { hpf: 80, lpf: 8500 })
+          mkL('fractal_pad', 60, { hpf: 80, lpf: 7500 }),
+          mkL('pink', 38, { hpf: 60, lpf: 4500 })
         ]
       },
       {
-        id: 'p-orbita', name: 'Orbita Notch', custom: false, badge: 'NOTCH',
-        filter: { mode: 'notch', bw: 1.0 },
+        id: 'p-campane-fuoco', name: 'Campane & Fuoco', custom: false, tags: ['Frattali'],
+        filter: { mode: 'off', q: 2.9, stages: 2 },
         layers: [
-          mkL('orbit', 56),
-          mkL('real_rain', 58, { hpf: 100, lpf: 14000 })
+          mkL('fractal_bowls', 54, { hpf: 60, lpf: 6500 }),
+          mkL('fire', 66, { lpf: 11000 })
         ]
       },
       {
-        id: 'p-fuoco-pioggia', name: 'Fuoco e Pioggia ASMR', custom: false, badge: null,
-        filter: { mode: 'off', bw: 1.0 },
+        id: 'p-arpa-ruscello', name: 'Arpa sul Ruscello', custom: false, tags: ['Frattali'],
+        filter: { mode: 'off', q: 2.9, stages: 2 },
         layers: [
-          mkL('fire', 72, { lpf: 12000 }),
-          mkL('real_rain', 62, { hpf: 160, lpf: 10500 })
+          mkL('fractal_harp', 50, { hpf: 140, lpf: 9000 }),
+          mkL('stream', 62, { hpf: 150, lpf: 10500 })
         ]
       },
       {
-        id: 'p-futuristica', name: 'Notte Futuristica', custom: false, badge: null,
-        filter: { mode: 'off', bw: 1.0 },
+        id: 'p-notch-surg', name: 'Notch Chirurgico', custom: false, tags: ['Notch', 'Frattali'],
+        filter: { mode: 'notch', q: 11.5, stages: 2 },
         layers: [
-          mkL('futuristic', 58),
-          mkL('underwater', 52, { lpf: 1200 }),
-          mkL('violet', 20, { hpf: 2200, lpf: 14500 })
-        ]
-      },
-      {
-        id: 'p-onde-grilli', name: 'Onde e Grilli HF', custom: false, badge: null,
-        filter: { mode: 'off', bw: 1.0 },
-        layers: [
-          mkL('waves', 68, { lpf: 5500 }),
-          mkL('crickets', 36, { hpf: 2500, lpf: 14000 })
-        ]
-      },
-      {
-        id: 'p-ruscello', name: 'Ruscello Notturno', custom: false, badge: null,
-        filter: { mode: 'off', bw: 1.0 },
-        layers: [
-          mkL('stream', 66, { hpf: 150, lpf: 11000 }),
-          mkL('pink', 34, { hpf: 80, lpf: 4800 })
+          mkL('pink', 52, { hpf: 80, lpf: 15000 }),
+          mkL('fractal_targeted', 54)
         ]
       }
     ];
 
     /* =========================================================================
-       2. STATE & PERSISTENCE
+       2. STATE, STORAGE KEYS & ZERO-LOSS LEGACY MIGRATION
        ========================================================================= */
-    const PRESETS_KEY = 'quiete_lab_v3_presets';
-    const FREQ_KEY = 'quiete_lab_v3_tinnitus_freq';
+    const V4_PRESETS_KEY = 'quiete_lab_v4_presets';
+    const V4_SETTINGS_KEY = 'quiete_lab_v4_settings';
 
     const state = {
       activeTab: 'suoni',
@@ -1301,24 +1431,13 @@
       layers: [],
       expandedUid: null,
       customPresets: [],
-      filter: { mode: 'off', bw: 1.0 },
+      filter: { mode: 'off', q: 2.9, stages: 2 },
       eq: { low: 0, mid: 0, high: 0 },
-      finder: { on: false, freq: 6000, vol: 0.15, ear: 0, pauseMix: false, wasPlayingBeforeTest: false },
+      finder: { on: false, freq: 6000, vol: 0.14, ear: 0, wave: 'sine' },
       timer: { active: false, remSec: 0, iv: null },
       exportCfg: { durSec: 180, sampleRate: 32000, busy: false, lastBlob: null, lastUrl: null, lastName: 'QuieteLab.wav' },
       wakeLock: null,
       wakeWanted: false
-    };
-
-    const uidGen = () => 'L' + Math.random().toString(36).slice(2, 8);
-    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-    const logVal = (v, min, max) => Math.exp(Math.log(min) + (Math.log(max) - Math.log(min)) * (v / 1000));
-    const invLog = (val, min, max) => Math.round(((Math.log(clamp(val, min, max)) - Math.log(min)) / (Math.log(max) - Math.log(min))) * 1000);
-
-    // Convert octave bandwidth to Biquad Q
-    const bwToQ = (bw) => {
-      const twoBw = Math.pow(2, bw);
-      return Math.sqrt(twoBw) / (twoBw - 1);
     };
 
     let toastT = null;
@@ -1327,7 +1446,214 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastT);
-      toastT = setTimeout(() => el.classList.remove('show'), 2300);
+      toastT = setTimeout(() => el.classList.remove('show'), 2500);
+    };
+
+    const SOUND_ALIASES = {
+      rain: 'rain_real',
+      real_rain: 'rain_real',
+      pioggia: 'rain_real',
+      fractal: 'fractal_tones',
+      fractals: 'fractal_tones',
+      zen: 'fractal_tones',
+      fire_asmr: 'fire',
+      cr: 'cr_reset',
+      orbit: 'notch_orbit',
+      band: 'tinnitus_band',
+      band_tin: 'tinnitus_band',
+      crickets: 'crickets_hf'
+    };
+
+    const normalizeSoundId = (rawId) => {
+      if (!rawId || typeof rawId !== 'string') return null;
+      const k = rawId.trim().toLowerCase();
+      if (VALID_SOUND_IDS.has(k)) return k;
+      if (SOUND_ALIASES[k]) return SOUND_ALIASES[k];
+      return null;
+    };
+
+    const normalizeLayer = (raw) => {
+      if (!raw || typeof raw !== 'object') return null;
+      const sid = normalizeSoundId(raw.soundId || raw.id || raw.type || raw.sound);
+      if (!sid) return null;
+      let vol = Number(raw.vol ?? raw.volume ?? raw.gain ?? 55);
+      if (!Number.isFinite(vol)) vol = 55;
+      if (vol > 0 && vol <= 1) vol = Math.round(vol * 100);
+      return mkL(sid, vol, {
+        hpf: Number(raw.hpf ?? raw.highpass ?? 20),
+        lpf: Number(raw.lpf ?? raw.lowpass ?? 18000),
+        q: Number(raw.q ?? raw.res ?? 0.7),
+        modMode: raw.modMode || raw.modTarget || 'off',
+        modRate: Number(raw.modRate ?? 0.15),
+        modDepth: Number(raw.modDepth ?? 20),
+        pan: Number(raw.pan ?? 0)
+      });
+    };
+
+    const normalizePreset = (raw, fallbackIdx = 1) => {
+      if (!raw || typeof raw !== 'object') return null;
+      const rawLayers = raw.layers || raw.sounds || raw.tracks || raw.channels;
+      if (!Array.isArray(rawLayers) || rawLayers.length === 0) return null;
+      const layers = rawLayers.map(normalizeLayer).filter(Boolean).slice(0, 5);
+      if (layers.length === 0) return null;
+
+      const name = (typeof raw.name === 'string' && raw.name.trim()) ? raw.name.trim().slice(0, 28) : `Mix Recuperato ${fallbackIdx}`;
+      let filter = { mode: 'off', q: 2.9, stages: 2 };
+      if (raw.filter && typeof raw.filter === 'object') {
+        const mode = ['off', 'notch', 'focus'].includes(raw.filter.mode) ? raw.filter.mode : 'off';
+        let q = Number(raw.filter.q);
+        if (!Number.isFinite(q) && Number.isFinite(Number(raw.filter.bw))) {
+          const bw = Number(raw.filter.bw);
+          const twoBw = Math.pow(2, bw);
+          q = Math.sqrt(twoBw) / (twoBw - 1);
+        }
+        filter = {
+          mode,
+          q: clamp(Number.isFinite(q) ? q : 2.9, 1.0, 30.0),
+          stages: raw.filter.stages === 1 ? 1 : 2
+        };
+      }
+      return {
+        id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        name,
+        custom: true,
+        filter,
+        layers
+      };
+    };
+
+    const presetSignature = (p) => p.name.toLowerCase() + '|' + p.layers.map(l => `${l.soundId}:${l.vol}`).join(',');
+
+    const mergePresetsUnique = (incoming) => {
+      const existingSigs = new Set(state.customPresets.map(presetSignature));
+      let added = 0;
+      incoming.forEach((p, idx) => {
+        const norm = normalizePreset(p, idx + 1);
+        if (!norm) return;
+        const sig = presetSignature(norm);
+        if (!existingSigs.has(sig)) {
+          existingSigs.add(sig);
+          state.customPresets.push(norm);
+          added++;
+        }
+      });
+      if (added > 0) saveV4Presets();
+      return added;
+    };
+
+    const saveV4Presets = () => {
+      try { localStorage.setItem(V4_PRESETS_KEY, JSON.stringify(state.customPresets)); } catch (_) {}
+      updateBackupBadge();
+    };
+
+    const saveV4Settings = () => {
+      try {
+        localStorage.setItem(V4_SETTINGS_KEY, JSON.stringify({
+          tinnitusFreq: Math.round(state.tinnitusFreq),
+          filter: state.filter,
+          eq: state.eq,
+          masterVol: state.masterVol
+        }));
+      } catch (_) {}
+    };
+
+    const loadV4Storage = () => {
+      try {
+        const p = localStorage.getItem(V4_PRESETS_KEY);
+        if (p) {
+          const parsed = JSON.parse(p);
+          if (Array.isArray(parsed)) state.customPresets = parsed.map(normalizePreset).filter(Boolean);
+        }
+        const s = localStorage.getItem(V4_SETTINGS_KEY);
+        if (s) {
+          const st = JSON.parse(s);
+          if (st.tinnitusFreq >= 500 && st.tinnitusFreq <= 14000) {
+            state.tinnitusFreq = st.tinnitusFreq;
+            state.finder.freq = st.tinnitusFreq;
+          }
+          if (st.filter) {
+            state.filter.mode = ['off', 'notch', 'focus'].includes(st.filter.mode) ? st.filter.mode : 'off';
+            state.filter.q = clamp(Number(st.filter.q) || 2.9, 1.0, 30.0);
+            state.filter.stages = st.filter.stages === 1 ? 1 : 2;
+          }
+          if (st.eq) {
+            state.eq.low = clamp(Number(st.eq.low) || 0, -12, 12);
+            state.eq.mid = clamp(Number(st.eq.mid) || 0, -12, 12);
+            state.eq.high = clamp(Number(st.eq.high) || 0, -12, 12);
+          }
+          if (Number.isFinite(st.masterVol)) {
+            state.masterVol = clamp(st.masterVol, 0.05, 1.0);
+          }
+        }
+      } catch (_) {}
+    };
+
+    // Scans ALL localStorage keys without ever deleting or modifying legacy keys
+    const migrateLegacyLocalStorage = (showEmptyToast = false) => {
+      const foundPresets = [];
+      let foundFreq = null;
+      let foundMode = null;
+      let foundQ = null;
+
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || key === V4_PRESETS_KEY || key === V4_SETTINGS_KEY) continue;
+          const rawVal = localStorage.getItem(key);
+          if (!rawVal) continue;
+
+          // Plain numeric frequency key (e.g. quiete_lab_v3_tinnitus_freq)
+          if (/^\d{3,5}(\.\d+)?$/.test(rawVal.trim())) {
+            const num = Number(rawVal.trim());
+            if (num >= 500 && num <= 14000 && /freq|tinnitus|notch/i.test(key)) {
+              foundFreq = num;
+            }
+            continue;
+          }
+
+          let parsed = null;
+          try { parsed = JSON.parse(rawVal); } catch (_) { continue; }
+          if (!parsed || typeof parsed !== 'object') continue;
+
+          if (Array.isArray(parsed)) {
+            parsed.forEach(item => {
+              if (item && typeof item === 'object' && (item.layers || item.sounds || item.tracks || item.channels)) {
+                foundPresets.push(item);
+              }
+            });
+          } else {
+            const arr = parsed.presets || parsed.customPresets || parsed.savedMixes;
+            if (Array.isArray(arr)) arr.forEach(item => foundPresets.push(item));
+
+            const f = Number(parsed.tinnitusFreq ?? parsed.freq ?? parsed.notchFreq);
+            if (f >= 500 && f <= 14000) foundFreq = f;
+            const fm = parsed.filterMode || parsed.notchMode || (parsed.filter && parsed.filter.mode);
+            if (['off', 'notch', 'focus'].includes(fm)) foundMode = fm;
+            const fq = Number(parsed.q ?? (parsed.filter && parsed.filter.q));
+            if (fq >= 1 && fq <= 30) foundQ = fq;
+          }
+        }
+      } catch (_) {}
+
+      const added = mergePresetsUnique(foundPresets);
+      let settingsChanged = false;
+      if (!localStorage.getItem(V4_SETTINGS_KEY)) {
+        if (foundFreq) { state.tinnitusFreq = foundFreq; state.finder.freq = foundFreq; settingsChanged = true; }
+        if (foundMode) { state.filter.mode = foundMode; settingsChanged = true; }
+        if (foundQ) { state.filter.q = foundQ; settingsChanged = true; }
+        if (settingsChanged) saveV4Settings();
+      }
+
+      if (added > 0) {
+        const banner = document.getElementById('recoveryBanner');
+        document.getElementById('recoveryText').textContent = `Recuperati ${added} mix salvati dalla versione precedente!`;
+        banner.classList.add('show');
+        renderOrbs();
+      } else if (showEmptyToast) {
+        showToast('Nessun nuovo vecchio preset trovato in memoria');
+      }
+      updateBackupBadge();
+      return added;
     };
 
     /* =========================================================================
@@ -1391,10 +1717,9 @@
       const grey = new Float32Array(len);
       for (let i = 0; i < len; i++) grey[i] = pink1[i]*0.55 + brown[i]*0.85 + violet[i]*0.22;
 
-      // Stereo uncorrelated rain wash buffer (pink + white hybrid)
+      // Stereo uncorrelated rain wash
       const rainWash = ctx.createBuffer(2, len, sr);
-      const rwL = rainWash.getChannelData(0);
-      const rwR = rainWash.getChannelData(1);
+      const rwL = rainWash.getChannelData(0), rwR = rainWash.getChannelData(1);
       for (let i = 0; i < len; i++) {
         rwL[i] = (pink1[i] * 0.14 + white1[i] * 0.28);
         rwR[i] = (pink2[i] * 0.14 + white2[i] * 0.28);
@@ -1405,8 +1730,8 @@
         rwR[i] = rwR[i]*t + rwR[len - fade + i]*(1 - t);
       }
 
-      // Ultra-short 2-4ms noise burst buffer for realistic rain patter (NO sine sweep!)
-      const burstLen = Math.max(64, Math.floor(sr * 0.005));
+      // 3-4ms white noise burst for organic rain patter (no laser sweeps)
+      const burstLen = Math.max(64, Math.floor(sr * 0.0045));
       const rainBurst = ctx.createBuffer(1, burstLen, sr);
       const rb = rainBurst.getChannelData(0);
       for (let i = 0; i < burstLen; i++) {
@@ -1414,7 +1739,7 @@
         rb[i] = (Math.random() * 2 - 1) * env;
       }
 
-      // Fire wood crackle buffer
+      // Fire wood crackle
       const crackle = new Float32Array(len);
       let idx = 0;
       while (idx < len - 400) {
@@ -1427,7 +1752,7 @@
         }
       }
 
-      // Sci-fi resonant pitch-dropping droplets for "Futuristico"
+      // Sci-fi droplets for "Futuristico"
       const sciDrops = new Float32Array(len);
       let didx = 0;
       while (didx < len - 1200) {
@@ -1458,11 +1783,116 @@
     };
 
     /* =========================================================================
-       4. MODULAR LAYER GRAPH BUILDER (LIVE & OFFLINE)
+       4. FRACTAL & PROCEDURAL SCHEDULERS (5 FRACTAL TYPES + CR + RAIN)
        ========================================================================= */
-    const PENTATONIC = [220.0, 246.94, 293.66, 329.63, 392.0, 440.0, 493.88, 587.33, 659.25, 783.99];
-    const CR_RATIOS = [0.766, 0.90, 1.10, 1.40];
+    // Scales
+    const SCALE_ZEN   = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50]; // C5-D5-E5-G5-A5-C6
+    const SCALE_PAD   = [261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25]; // Lydian suspended
+    const SCALE_HARP  = [293.66, 329.63, 349.23, 440.00, 466.16, 587.33, 659.25, 698.46]; // Hirajoshi soft
+    const SCALE_BOWLS = [130.81, 146.83, 164.81, 196.00, 220.00, 261.63]; // Deep warm C3-C4
+    const CR_RATIOS   = [0.77, 0.89, 1.12, 1.28];
     const ORBIT_RATIOS = [0.50, 0.68, 0.76, 1.35, 1.50];
+
+    // Non-repeating fractal walk helper
+    const nextFractalStep = (prevIdx, len) => {
+      const step = Math.random() < 0.65 ? (Math.random() < 0.5 ? -1 : 1) : (Math.random() < 0.5 ? -2 : 2);
+      return clamp((prevIdx + step + len) % len, 0, len - 1);
+    };
+
+    const scheduleZenNote = (ctx, dest, freq, t) => {
+      const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+      o1.type = 'sine'; o2.type = 'triangle';
+      o1.frequency.setValueAtTime(freq, t);
+      o2.frequency.setValueAtTime(freq * 2.003, t);
+      const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.14, t);
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(0.15, t + 0.35);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 3.1);
+      const pan = ctx.createStereoPanner();
+      pan.pan.setValueAtTime((Math.random() * 1.2) - 0.6, t);
+      o1.connect(env); o2.connect(g2); g2.connect(env);
+      env.connect(pan); pan.connect(dest);
+      o1.start(t); o2.start(t); o1.stop(t + 3.2); o2.stop(t + 3.2);
+    };
+
+    const schedulePadNote = (ctx, dest, freq, t) => {
+      const att = 1.8 + Math.random() * 1.6;
+      const rel = 4.2 + Math.random() * 1.8;
+      const dur = att + rel;
+      const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+      o1.type = 'sine'; o2.type = 'sine';
+      o1.frequency.setValueAtTime(freq, t);
+      o2.frequency.setValueAtTime(freq * 1.501, t); // Soft fifth shimmer
+      const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.28, t);
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(0.13, t + att);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      const pan = ctx.createStereoPanner();
+      pan.pan.setValueAtTime((Math.random() * 1.0) - 0.5, t);
+      o1.connect(env); o2.connect(g2); g2.connect(env);
+      env.connect(pan); pan.connect(dest);
+      o1.start(t); o2.start(t); o1.stop(t + dur + 0.1); o2.stop(t + dur + 0.1);
+    };
+
+    const scheduleHarpNote = (ctx, dest, freq, t) => {
+      const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+      o1.type = 'triangle'; o2.type = 'sine';
+      o1.frequency.setValueAtTime(freq, t);
+      o2.frequency.setValueAtTime(freq * 2.0, t);
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(freq * 4.2, t);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(400, freq * 1.2), t + 1.8);
+      const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.22, t);
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(0.16, t + 0.025);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 2.3);
+      const pan = ctx.createStereoPanner();
+      pan.pan.setValueAtTime((Math.random() * 1.1) - 0.55, t);
+      o1.connect(lp); o2.connect(g2); g2.connect(lp);
+      lp.connect(env); env.connect(pan); pan.connect(dest);
+      o1.start(t); o2.start(t); o1.stop(t + 2.4); o2.stop(t + 2.4);
+    };
+
+    const scheduleBowlNote = (ctx, dest, freq, t) => {
+      // Two detuned fundamentals for natural Tibetan bowl beating + warm harmonic
+      const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), o3 = ctx.createOscillator();
+      o1.type = 'sine'; o2.type = 'sine'; o3.type = 'sine';
+      o1.frequency.setValueAtTime(freq, t);
+      o2.frequency.setValueAtTime(freq + 1.4, t);
+      o3.frequency.setValueAtTime(freq * 2.756, t); // Metallic bowl overtone
+      const g3 = ctx.createGain(); g3.gain.setValueAtTime(0.14, t);
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(0.16, t + 0.45);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 6.2);
+      const pan = ctx.createStereoPanner();
+      pan.pan.setValueAtTime((Math.random() * 0.7) - 0.35, t);
+      o1.connect(env); o2.connect(env); o3.connect(g3); g3.connect(env);
+      env.connect(pan); pan.connect(dest);
+      o1.start(t); o2.start(t); o3.start(t);
+      o1.stop(t + 6.4); o2.stop(t + 6.4); o3.stop(t + 6.4);
+    };
+
+    const scheduleTargetedFractalNote = (ctx, dest, f0, idx, t) => {
+      // Sub-harmonics and flanking intervals strictly framing f0 without hitting f0
+      const ratios = [0.25, 0.375, 0.50, 0.667, 0.75, 1.333, 1.50];
+      const freq = clamp(f0 * ratios[idx % ratios.length], 180, 13500);
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, t);
+      env.gain.linearRampToValueAtTime(0.13, t + 0.75);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + 3.6);
+      const pan = ctx.createStereoPanner();
+      pan.pan.setValueAtTime((Math.random() * 1.2) - 0.6, t);
+      osc.connect(env); env.connect(pan); pan.connect(dest);
+      osc.start(t); osc.stop(t + 3.7);
+    };
 
     const shuffle4 = () => {
       const a = [0, 1, 2, 3];
@@ -1473,24 +1903,6 @@
       return a;
     };
 
-    const scheduleFractalNote = (ctx, dest, t) => {
-      const f = PENTATONIC[Math.floor(Math.random() * PENTATONIC.length)];
-      const o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
-      o1.type = 'sine'; o2.type = 'triangle';
-      o1.frequency.setValueAtTime(f, t);
-      o2.frequency.setValueAtTime(f * 2.002, t);
-      const g2 = ctx.createGain(); g2.gain.setValueAtTime(0.16, t);
-      const env = ctx.createGain();
-      env.gain.setValueAtTime(0.0001, t);
-      env.gain.linearRampToValueAtTime(0.16, t + 0.5);
-      env.gain.exponentialRampToValueAtTime(0.0001, t + 2.9);
-      const pan = ctx.createStereoPanner();
-      pan.pan.setValueAtTime((Math.random() * 1.2) - 0.6, t);
-      o1.connect(env); o2.connect(g2); g2.connect(env);
-      env.connect(pan); pan.connect(dest);
-      o1.start(t); o2.start(t); o1.stop(t + 3.0); o2.stop(t + 3.0);
-    };
-
     const scheduleCRTone = (ctx, dest, freq, t, dur = 0.145) => {
       const f = clamp(freq, 180, 15000);
       const osc = ctx.createOscillator();
@@ -1499,8 +1911,8 @@
       const env = ctx.createGain();
       const ramp = 0.025;
       env.gain.setValueAtTime(0.0001, t);
-      env.gain.linearRampToValueAtTime(0.22, t + ramp);
-      env.gain.setValueAtTime(0.22, t + dur - ramp);
+      env.gain.linearRampToValueAtTime(0.20, t + ramp);
+      env.gain.setValueAtTime(0.20, t + dur - ramp);
       env.gain.linearRampToValueAtTime(0.0001, t + dur);
       osc.connect(env); env.connect(dest);
       osc.start(t); osc.stop(t + dur + 0.02);
@@ -1514,13 +1926,16 @@
       bp.frequency.setValueAtTime(2000 + Math.random() * 5500, t);
       bp.Q.setValueAtTime(1.4, t);
       const g = ctx.createGain();
-      g.gain.setValueAtTime(0.05 + Math.random() * 0.16, t);
+      g.gain.setValueAtTime(0.05 + Math.random() * 0.15, t);
       const pan = ctx.createStereoPanner();
       pan.pan.setValueAtTime((Math.random() * 1.8) - 0.9, t);
       s.connect(bp); bp.connect(g); g.connect(pan); pan.connect(dest);
       s.start(t);
     };
 
+    /* =========================================================================
+       5. MODULAR LAYER GRAPH BUILDER (LIVE & OFFLINE)
+       ========================================================================= */
     const buildLayerGraph = (ctx, destNode, cfg, buffers, f0, offlineDurSec = null) => {
       const cleanups = [];
       let retuneFn = null;
@@ -1540,31 +1955,117 @@
       };
 
       const id = cfg.soundId;
+
       if (['white', 'pink', 'brown', 'violet', 'blue', 'grey'].includes(id)) {
         addLoop(id, srcBus, 0.55);
-      } else if (id === 'fractal') {
+      } else if (id === 'fractal_tones') {
+        // Subtle stereo delay echo for Zen bells
+        const dly = ctx.createDelay(1.0); dly.delayTime.value = 0.38;
+        const fb = ctx.createGain(); fb.gain.value = 0.28;
+        const wet = ctx.createGain(); wet.gain.value = 0.32;
+        const bus = ctx.createGain();
+        bus.connect(srcBus); bus.connect(dly); dly.connect(fb); fb.connect(dly); dly.connect(wet); wet.connect(srcBus);
+        let idx = Math.floor(Math.random() * SCALE_ZEN.length);
         if (offlineDurSec !== null) {
           let t = 0.2;
           while (t < offlineDurSec - 0.5) {
-            scheduleFractalNote(ctx, srcBus, t);
-            t += 1.4 + Math.random() * 1.8;
+            idx = nextFractalStep(idx, SCALE_ZEN.length);
+            scheduleZenNote(ctx, bus, SCALE_ZEN[idx], t);
+            t += 1.4 + Math.random() * 1.7;
           }
         } else {
-          scheduleFractalNote(ctx, srcBus, ctx.currentTime + 0.05);
+          scheduleZenNote(ctx, bus, SCALE_ZEN[idx], ctx.currentTime + 0.05);
           const iv = setInterval(() => {
             if (state.isPlaying && ctx.state === 'running') {
-              scheduleFractalNote(ctx, srcBus, ctx.currentTime + 0.05);
+              idx = nextFractalStep(idx, SCALE_ZEN.length);
+              scheduleZenNote(ctx, bus, SCALE_ZEN[idx], ctx.currentTime + 0.05);
             }
-          }, 2100);
+          }, 2050);
+          cleanups.push(() => clearInterval(iv));
+        }
+      } else if (id === 'fractal_pad') {
+        let idx = Math.floor(Math.random() * SCALE_PAD.length);
+        if (offlineDurSec !== null) {
+          let t = 0.1;
+          while (t < offlineDurSec - 1.5) {
+            idx = nextFractalStep(idx, SCALE_PAD.length);
+            schedulePadNote(ctx, srcBus, SCALE_PAD[idx], t);
+            t += 2.6 + Math.random() * 1.6;
+          }
+        } else {
+          schedulePadNote(ctx, srcBus, SCALE_PAD[idx], ctx.currentTime + 0.05);
+          const iv = setInterval(() => {
+            if (state.isPlaying && ctx.state === 'running') {
+              idx = nextFractalStep(idx, SCALE_PAD.length);
+              schedulePadNote(ctx, srcBus, SCALE_PAD[idx], ctx.currentTime + 0.05);
+            }
+          }, 3200);
+          cleanups.push(() => clearInterval(iv));
+        }
+      } else if (id === 'fractal_harp') {
+        let idx = Math.floor(Math.random() * SCALE_HARP.length);
+        if (offlineDurSec !== null) {
+          let t = 0.15;
+          while (t < offlineDurSec - 0.5) {
+            idx = nextFractalStep(idx, SCALE_HARP.length);
+            scheduleHarpNote(ctx, srcBus, SCALE_HARP[idx], t);
+            t += 0.9 + Math.random() * 1.3;
+          }
+        } else {
+          scheduleHarpNote(ctx, srcBus, SCALE_HARP[idx], ctx.currentTime + 0.05);
+          const iv = setInterval(() => {
+            if (state.isPlaying && ctx.state === 'running') {
+              idx = nextFractalStep(idx, SCALE_HARP.length);
+              scheduleHarpNote(ctx, srcBus, SCALE_HARP[idx], ctx.currentTime + 0.05);
+            }
+          }, 1450);
+          cleanups.push(() => clearInterval(iv));
+        }
+      } else if (id === 'fractal_bowls') {
+        let idx = Math.floor(Math.random() * SCALE_BOWLS.length);
+        if (offlineDurSec !== null) {
+          let t = 0.1;
+          while (t < offlineDurSec - 1.5) {
+            idx = nextFractalStep(idx, SCALE_BOWLS.length);
+            scheduleBowlNote(ctx, srcBus, SCALE_BOWLS[idx], t);
+            t += 3.2 + Math.random() * 2.2;
+          }
+        } else {
+          scheduleBowlNote(ctx, srcBus, SCALE_BOWLS[idx], ctx.currentTime + 0.05);
+          const iv = setInterval(() => {
+            if (state.isPlaying && ctx.state === 'running') {
+              idx = nextFractalStep(idx, SCALE_BOWLS.length);
+              scheduleBowlNote(ctx, srcBus, SCALE_BOWLS[idx], ctx.currentTime + 0.05);
+            }
+          }, 4100);
+          cleanups.push(() => clearInterval(iv));
+        }
+      } else if (id === 'fractal_targeted') {
+        let curF0 = f0;
+        let idx = 0;
+        retuneFn = (newF) => { curF0 = newF; };
+        if (offlineDurSec !== null) {
+          let t = 0.15;
+          while (t < offlineDurSec - 0.8) {
+            idx = nextFractalStep(idx, 7);
+            scheduleTargetedFractalNote(ctx, srcBus, curF0, idx, t);
+            t += 1.6 + Math.random() * 1.5;
+          }
+        } else {
+          scheduleTargetedFractalNote(ctx, srcBus, curF0, idx, ctx.currentTime + 0.05);
+          const iv = setInterval(() => {
+            if (state.isPlaying && ctx.state === 'running') {
+              idx = nextFractalStep(idx, 7);
+              scheduleTargetedFractalNote(ctx, srcBus, curF0, idx, ctx.currentTime + 0.05);
+            }
+          }, 2200);
           cleanups.push(() => clearInterval(iv));
         }
       } else if (id === 'cr_reset') {
-        // Acoustic Coordinated Reset Neuromodulation: 3 active cycles (~1.5Hz) + 2 pause cycles
-        const cycleDur = 0.666; // ~1.5 Hz
-        const stepDur = cycleDur / 4; // ~166ms per tone
+        const cycleDur = 0.666;
+        const stepDur = cycleDur / 4;
         if (offlineDurSec !== null) {
-          let cycle = 0;
-          let t = 0.1;
+          let cycle = 0, t = 0.1;
           while (t < offlineDurSec - cycleDur) {
             if ((cycle % 5) < 3) {
               const perm = shuffle4();
@@ -1572,13 +2073,11 @@
                 scheduleCRTone(ctx, srcBus, f0 * CR_RATIOS[perm[k]], t + k * stepDur, stepDur * 0.85);
               }
             }
-            t += cycleDur;
-            cycle++;
+            t += cycleDur; cycle++;
           }
         } else {
-          let curF0 = f0;
+          let curF0 = f0, cycle = 0;
           retuneFn = (newF) => { curF0 = newF; };
-          let cycle = 0;
           const runCycle = () => {
             if (!state.isPlaying || ctx.state !== 'running') return;
             if ((cycle % 5) < 3) {
@@ -1594,22 +2093,17 @@
           const iv = setInterval(runCycle, Math.round(cycleDur * 1000));
           cleanups.push(() => clearInterval(iv));
         }
-      } else if (id === 'orbit') {
-        // Sleep-friendly ambient flanking drones strictly avoiding f0
+      } else if (id === 'notch_orbit') {
         const oscs = [];
         ORBIT_RATIOS.forEach((r, idx) => {
           const osc = ctx.createOscillator();
           osc.type = 'sine';
           osc.frequency.value = clamp(f0 * r, 180, 15000);
-          const g = ctx.createGain();
-          g.gain.value = 0.065;
-          const lfo = ctx.createOscillator();
-          lfo.frequency.value = 0.06 + idx * 0.023;
-          const lg = ctx.createGain();
-          lg.gain.value = 0.045;
+          const g = ctx.createGain(); g.gain.value = 0.06;
+          const lfo = ctx.createOscillator(); lfo.frequency.value = 0.06 + idx * 0.023;
+          const lg = ctx.createGain(); lg.gain.value = 0.04;
           lfo.connect(lg); lg.connect(g.gain);
-          const pan = ctx.createStereoPanner();
-          pan.pan.value = (idx % 2 === 0 ? -0.45 : 0.45);
+          const pan = ctx.createStereoPanner(); pan.pan.value = (idx % 2 === 0 ? -0.45 : 0.45);
           osc.connect(g); g.connect(pan); pan.connect(srcBus);
           osc.start(0); lfo.start(0);
           oscs.push({ osc, r });
@@ -1619,27 +2113,21 @@
           const now = ctx.currentTime;
           oscs.forEach(o => o.osc.frequency.setTargetAtTime(clamp(newF * o.r, 180, 15000), now, 0.08));
         };
-      } else if (id === 'band_tin') {
-        // Narrowband noise centered at f0 (Q=5)
+      } else if (id === 'tinnitus_band') {
         const bp = ctx.createBiquadFilter();
-        bp.type = 'bandpass';
-        bp.frequency.value = clamp(f0, 200, 14500);
-        bp.Q.value = 5.0;
+        bp.type = 'bandpass'; bp.frequency.value = clamp(f0, 200, 14500); bp.Q.value = 5.0;
         bp.connect(srcBus);
         addLoop('white', bp, 0.9);
         retuneFn = (newF) => bp.frequency.setTargetAtTime(clamp(newF, 200, 14500), ctx.currentTime, 0.05);
-      } else if (id === 'crickets') {
-        // Organic HF shimmering chorus (4.8kHz & 6.4kHz narrowband AM)
+      } else if (id === 'crickets_hf') {
         [4850, 6400].forEach((cf, idx) => {
           const bp = ctx.createBiquadFilter();
           bp.type = 'bandpass'; bp.frequency.value = cf; bp.Q.value = 8.5;
           const g = ctx.createGain(); g.gain.value = 0.35;
-          const lfo = ctx.createOscillator();
-          lfo.frequency.value = idx === 0 ? 3.8 : 4.3;
+          const lfo = ctx.createOscillator(); lfo.frequency.value = idx === 0 ? 3.8 : 4.3;
           const lg = ctx.createGain(); lg.gain.value = 0.24;
           lfo.connect(lg); lg.connect(g.gain);
-          const pan = ctx.createStereoPanner();
-          pan.pan.value = idx === 0 ? -0.35 : 0.35;
+          const pan = ctx.createStereoPanner(); pan.pan.value = idx === 0 ? -0.35 : 0.35;
           bp.connect(g); g.connect(pan); pan.connect(srcBus);
           addLoop('white', bp, 0.85);
           lfo.start(0);
@@ -1648,7 +2136,7 @@
       } else if (id === 'binaural') {
         const oscL = ctx.createOscillator(), oscR = ctx.createOscillator(), pad = ctx.createOscillator();
         oscL.type = 'sine'; oscR.type = 'sine'; pad.type = 'triangle';
-        oscL.frequency.value = 200; oscR.frequency.value = 204; pad.frequency.value = 100;
+        oscL.frequency.value = 180; oscR.frequency.value = 184.5; pad.frequency.value = 90;
         const merger = ctx.createChannelMerger(2);
         const gL = ctx.createGain(); gL.gain.value = 0.22;
         const gR = ctx.createGain(); gR.gain.value = 0.22;
@@ -1658,9 +2146,7 @@
         merger.connect(srcBus); pad.connect(gP); gP.connect(srcBus);
         oscL.start(0); oscR.start(0); pad.start(0);
         cleanups.push(() => { try { oscL.stop(); oscR.stop(); pad.stop(); } catch (_) {} });
-      } else if (id === 'real_rain') {
-        // REALISTIC PROCEDURAL RAIN (ZERO SINE SWEEPS / NO LASER SOUNDS)
-        // (a) Stereo broadband wash with 350Hz HPF + 6200Hz LPF + slow gust swells
+      } else if (id === 'rain_real') {
         const washHp = ctx.createBiquadFilter(); washHp.type = 'highpass'; washHp.frequency.value = 350; washHp.Q.value = 0.7;
         const washLp = ctx.createBiquadFilter(); washLp.type = 'lowpass'; washLp.frequency.value = 6200; washLp.Q.value = 0.6;
         const washG = ctx.createGain(); washG.gain.value = 0.72;
@@ -1670,19 +2156,15 @@
         const gust1 = ctx.createOscillator(); gust1.frequency.value = 0.09;
         const g1 = ctx.createGain(); g1.gain.value = 900;
         gust1.connect(g1); g1.connect(washLp.frequency);
-
         const gust2 = ctx.createOscillator(); gust2.frequency.value = 0.14;
         const g2 = ctx.createGain(); g2.gain.value = 0.12;
         gust2.connect(g2); g2.connect(washG.gain);
         gust1.start(0); gust2.start(0);
         cleanups.push(() => { try { gust1.stop(); gust2.stop(); } catch (_) {} });
 
-        // (c) Subtle warm distant rumble (<200Hz)
         const rumbLp = ctx.createBiquadFilter(); rumbLp.type = 'lowpass'; rumbLp.frequency.value = 185;
-        rumbLp.connect(srcBus);
-        addLoop('brown', rumbLp, 0.24);
+        rumbLp.connect(srcBus); addLoop('brown', rumbLp, 0.24);
 
-        // (b) Stochastic micro-impacts/patter (2-4ms filtered white-noise bursts, Poisson timing)
         if (offlineDurSec !== null) {
           let t = 0.05;
           while (t < offlineDurSec - 0.1) {
@@ -1690,8 +2172,7 @@
             t += -Math.log(1 - Math.random() * 0.99) * 0.085;
           }
         } else {
-          let stopped = false;
-          let timerId = null;
+          let stopped = false, timerId = null;
           const nextDrop = () => {
             if (stopped) return;
             if (state.isPlaying && ctx.state === 'running') {
@@ -1704,11 +2185,8 @@
           cleanups.push(() => { stopped = true; clearTimeout(timerId); });
         }
       } else if (id === 'futuristic') {
-        // Renamed sci-fi resonant droplets over filtered wash
         const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1700; bp.Q.value = 0.5;
-        bp.connect(srcBus);
-        addLoop('pink', bp, 0.45);
-        addLoop('sciDrops', srcBus, 0.55);
+        bp.connect(srcBus); addLoop('pink', bp, 0.45); addLoop('sciDrops', srcBus, 0.55);
       } else if (id === 'waves') {
         const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 720;
         const wg = ctx.createGain(); wg.gain.value = 0.48;
@@ -1723,12 +2201,10 @@
         lfo1.start(0); lfo2.start(0);
         cleanups.push(() => { try { lfo1.stop(); lfo2.stop(); } catch (_) {} });
       } else if (id === 'stream') {
-        // Organic babbling stream (no laser pings)
         const bp1 = ctx.createBiquadFilter(); bp1.type = 'bandpass'; bp1.frequency.value = 950; bp1.Q.value = 0.9;
         const bp2 = ctx.createBiquadFilter(); bp2.type = 'bandpass'; bp2.frequency.value = 2600; bp2.Q.value = 1.3;
         bp1.connect(srcBus); bp2.connect(srcBus);
-        addLoop('pink', bp1, 0.58);
-        addLoop('rainWash', bp2, 0.36);
+        addLoop('pink', bp1, 0.58); addLoop('rainWash', bp2, 0.36);
         const lfo = ctx.createOscillator(); lfo.frequency.value = 0.28;
         const lg = ctx.createGain(); lg.gain.value = 240;
         lfo.connect(lg); lg.connect(bp1.frequency);
@@ -1820,14 +2296,15 @@
     };
 
     /* =========================================================================
-       5. PERMANENT LIVE MASTER AUDIO ENGINE
+       6. PERMANENT LIVE MASTER AUDIO ENGINE
        ========================================================================= */
     const engine = {
       ctx: null, buffers: null,
-      layersBus: null, eqLow: null, eqMid: null, eqHigh: null,
-      notch1: null, notch2: null, limiter: null, masterGain: null, analyser: null,
+      masterBus: null, eqLow: null, eqMid: null, eqHigh: null,
+      notch1: null, notch2: null, focusFilter: null,
+      masterGain: null, limiter: null, analyser: null,
       graphs: new Map(),
-      finderOsc: null, finderPan: null, finderGain: null,
+      finderNodes: null,
 
       init() {
         if (this.ctx) {
@@ -1838,30 +2315,32 @@
         this.ctx = new AC();
         this.buffers = createBuffers(this.ctx);
 
-        this.layersBus = this.ctx.createGain();
-        this.eqLow = this.ctx.createBiquadFilter(); this.eqLow.type = 'lowshelf'; this.eqLow.frequency.value = 150;
+        this.masterBus = this.ctx.createGain();
+        this.eqLow = this.ctx.createBiquadFilter(); this.eqLow.type = 'lowshelf'; this.eqLow.frequency.value = 180;
         this.eqMid = this.ctx.createBiquadFilter(); this.eqMid.type = 'peaking'; this.eqMid.frequency.value = 1200; this.eqMid.Q.value = 1.0;
         this.eqHigh = this.ctx.createBiquadFilter(); this.eqHigh.type = 'highshelf'; this.eqHigh.frequency.value = 5500;
 
-        // 2 cascaded BiquadFilterNodes for deep clean Notch or gentle Focus
         this.notch1 = this.ctx.createBiquadFilter(); this.notch1.type = 'peaking'; this.notch1.gain.value = 0;
         this.notch2 = this.ctx.createBiquadFilter(); this.notch2.type = 'peaking'; this.notch2.gain.value = 0;
+        this.focusFilter = this.ctx.createBiquadFilter(); this.focusFilter.type = 'peaking'; this.focusFilter.gain.value = 0;
 
+        this.masterGain = this.ctx.createGain(); this.masterGain.gain.value = 0.0001;
         this.limiter = this.ctx.createDynamicsCompressor();
         this.limiter.threshold.value = -6; this.limiter.knee.value = 12;
         this.limiter.ratio.value = 12; this.limiter.attack.value = 0.003; this.limiter.release.value = 0.15;
 
-        this.masterGain = this.ctx.createGain(); this.masterGain.gain.value = 0.0001;
         this.analyser = this.ctx.createAnalyser(); this.analyser.fftSize = 2048; this.analyser.smoothingTimeConstant = 0.82;
 
-        this.layersBus.connect(this.eqLow);
+        // Permanent series chain
+        this.masterBus.connect(this.eqLow);
         this.eqLow.connect(this.eqMid);
         this.eqMid.connect(this.eqHigh);
         this.eqHigh.connect(this.notch1);
         this.notch1.connect(this.notch2);
-        this.notch2.connect(this.limiter);
-        this.limiter.connect(this.masterGain);
-        this.masterGain.connect(this.analyser);
+        this.notch2.connect(this.focusFilter);
+        this.focusFilter.connect(this.masterGain);
+        this.masterGain.connect(this.limiter);
+        this.limiter.connect(this.analyser);
         this.analyser.connect(this.ctx.destination);
 
         this.updateMasterFilter();
@@ -1876,7 +2355,7 @@
         }
         for (const l of state.layers) {
           if (!this.graphs.has(l.uid)) {
-            this.graphs.set(l.uid, buildLayerGraph(this.ctx, this.layersBus, l, this.buffers, state.tinnitusFreq, null));
+            this.graphs.set(l.uid, buildLayerGraph(this.ctx, this.masterBus, l, this.buffers, state.tinnitusFreq, null));
           } else {
             this.graphs.get(l.uid).applyParams(l, false);
           }
@@ -1902,9 +2381,10 @@
         this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
 
         const ka = document.getElementById('iosKeepAlive');
+        const targetV = state.finder.on ? state.masterVol * 0.18 : state.masterVol;
         if (play) {
           this.syncLayers();
-          this.masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, state.masterVol), now + 0.3);
+          this.masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, targetV), now + 0.3);
           ka.play().catch(() => {});
           if (state.wakeWanted) requestWakeLock();
           updateMediaSession();
@@ -1919,8 +2399,10 @@
 
       setMasterVol(v) {
         state.masterVol = v;
+        saveV4Settings();
         if (this.ctx && state.isPlaying) {
-          this.masterGain.gain.setTargetAtTime(Math.max(0.0001, v), this.ctx.currentTime, 0.04);
+          const targetV = state.finder.on ? v * 0.18 : v;
+          this.masterGain.gain.setTargetAtTime(Math.max(0.0001, targetV), this.ctx.currentTime, 0.04);
         }
       },
 
@@ -1928,26 +2410,36 @@
         if (!this.ctx) return;
         const now = this.ctx.currentTime;
         const f = clamp(state.tinnitusFreq, 200, 14500);
-        const q = bwToQ(state.filter.bw);
+        const q = clamp(state.filter.q, 1.0, 30.0);
 
         if (state.filter.mode === 'off') {
-          this.notch1.type = 'peaking'; this.notch2.type = 'peaking';
-          this.notch1.gain.setTargetAtTime(0, now, 0.04);
-          this.notch2.gain.setTargetAtTime(0, now, 0.04);
+          this.notch1.type = 'peaking'; this.notch1.gain.setTargetAtTime(0, now, 0.04);
+          this.notch2.type = 'peaking'; this.notch2.gain.setTargetAtTime(0, now, 0.04);
+          this.focusFilter.type = 'peaking'; this.focusFilter.gain.setTargetAtTime(0, now, 0.04);
         } else if (state.filter.mode === 'notch') {
-          this.notch1.type = 'notch'; this.notch2.type = 'notch';
+          this.notch1.type = 'notch';
           this.notch1.frequency.setTargetAtTime(f, now, 0.04);
-          this.notch2.frequency.setTargetAtTime(f, now, 0.04);
           this.notch1.Q.setTargetAtTime(q, now, 0.04);
-          this.notch2.Q.setTargetAtTime(q, now, 0.04);
+
+          if (state.filter.stages === 2) {
+            this.notch2.type = 'notch';
+            this.notch2.frequency.setTargetAtTime(f, now, 0.04);
+            this.notch2.Q.setTargetAtTime(q, now, 0.04);
+          } else {
+            this.notch2.type = 'peaking';
+            this.notch2.gain.setTargetAtTime(0, now, 0.04);
+          }
+          this.focusFilter.type = 'peaking';
+          this.focusFilter.gain.setTargetAtTime(0, now, 0.04);
         } else if (state.filter.mode === 'focus') {
-          this.notch1.type = 'peaking'; this.notch2.type = 'peaking';
-          this.notch1.frequency.setTargetAtTime(f, now, 0.04);
-          this.notch2.frequency.setTargetAtTime(f, now, 0.04);
-          this.notch1.Q.setTargetAtTime(q, now, 0.04);
-          this.notch2.Q.setTargetAtTime(q, now, 0.04);
-          this.notch1.gain.setTargetAtTime(4.5, now, 0.04);
-          this.notch2.gain.setTargetAtTime(4.5, now, 0.04);
+          this.notch1.type = 'peaking'; this.notch1.gain.setTargetAtTime(0, now, 0.04);
+          this.notch2.type = 'peaking'; this.notch2.gain.setTargetAtTime(0, now, 0.04);
+          // Safe gain scaling for high Q in Focus mode
+          const safeGain = clamp(9.5 - Math.log2(q) * 1.4, 3.0, 9.0);
+          this.focusFilter.type = 'peaking';
+          this.focusFilter.frequency.setTargetAtTime(f, now, 0.04);
+          this.focusFilter.Q.setTargetAtTime(q, now, 0.04);
+          this.focusFilter.gain.setTargetAtTime(safeGain, now, 0.04);
         }
       },
 
@@ -1959,52 +2451,73 @@
         this.eqHigh.gain.setTargetAtTime(state.eq.high, now, 0.03);
       },
 
+      stopFinderNodes() {
+        if (!this.finderNodes || !this.ctx) return;
+        const { stop, gain } = this.finderNodes;
+        gain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.02);
+        setTimeout(() => stop(), 90);
+        this.finderNodes = null;
+      },
+
+      startFinderNodes() {
+        this.stopFinderNodes();
+        const pan = this.ctx.createStereoPanner();
+        pan.pan.value = state.finder.ear;
+        const gain = this.ctx.createGain();
+        gain.gain.value = state.finder.vol * 0.14;
+        pan.connect(gain); gain.connect(this.ctx.destination);
+
+        if (state.finder.wave === 'sine') {
+          const osc = this.ctx.createOscillator();
+          osc.type = 'sine'; osc.frequency.value = state.finder.freq;
+          osc.connect(pan); osc.start();
+          this.finderNodes = {
+            pan, gain,
+            setFreq: (f) => osc.frequency.setTargetAtTime(f, this.ctx.currentTime, 0.02),
+            stop: () => { try { osc.stop(); osc.disconnect(); } catch (_) {} }
+          };
+        } else {
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.buffers.white; src.loop = true;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = state.finder.freq; bp.Q.value = 14;
+          src.connect(bp); bp.connect(pan); src.start();
+          this.finderNodes = {
+            pan, gain,
+            setFreq: (f) => bp.frequency.setTargetAtTime(f, this.ctx.currentTime, 0.02),
+            stop: () => { try { src.stop(); src.disconnect(); } catch (_) {} }
+          };
+        }
+      },
+
       toggleFinder() {
         this.init();
         if (state.finder.on) {
-          if (this.finderOsc) {
-            const now = this.ctx.currentTime;
-            this.finderGain.gain.setTargetAtTime(0.0001, now, 0.02);
-            const o = this.finderOsc;
-            setTimeout(() => { try { o.stop(); o.disconnect(); } catch (_) {} }, 90);
-            this.finderOsc = null; this.finderPan = null; this.finderGain = null;
-          }
+          this.stopFinderNodes();
           state.finder.on = false;
-          if (state.finder.pauseMix && state.finder.wasPlayingBeforeTest) {
-            this.setPlaying(true);
-            state.finder.wasPlayingBeforeTest = false;
+          if (state.isPlaying) {
+            this.masterGain.gain.setTargetAtTime(Math.max(0.0001, state.masterVol), this.ctx.currentTime, 0.15);
           }
         } else {
-          if (state.finder.pauseMix && state.isPlaying) {
-            state.finder.wasPlayingBeforeTest = true;
-            this.setPlaying(false);
-          }
-          const osc = this.ctx.createOscillator();
-          osc.type = 'sine';
-          osc.frequency.value = state.finder.freq;
-          const pan = this.ctx.createStereoPanner();
-          pan.pan.value = state.finder.ear;
-          const g = this.ctx.createGain();
-          g.gain.value = state.finder.vol * 0.14;
-          osc.connect(pan); pan.connect(g); g.connect(this.ctx.destination);
-          osc.start();
-          this.finderOsc = osc; this.finderPan = pan; this.finderGain = g;
           state.finder.on = true;
+          if (state.isPlaying) {
+            this.masterGain.gain.setTargetAtTime(Math.max(0.0001, state.masterVol * 0.18), this.ctx.currentTime, 0.15);
+          }
+          this.startFinderNodes();
         }
         updateFrequenzeUI();
       },
 
       updateFinder() {
-        if (!this.finderOsc || !this.ctx) return;
-        const now = this.ctx.currentTime;
-        this.finderOsc.frequency.setTargetAtTime(state.finder.freq, now, 0.02);
-        this.finderPan.pan.setTargetAtTime(state.finder.ear, now, 0.02);
-        this.finderGain.gain.setTargetAtTime(state.finder.vol * 0.14, now, 0.02);
+        if (!this.finderNodes || !this.ctx) return;
+        this.finderNodes.setFreq(state.finder.freq);
+        this.finderNodes.pan.pan.setTargetAtTime(state.finder.ear, this.ctx.currentTime, 0.02);
+        this.finderNodes.gain.gain.setTargetAtTime(state.finder.vol * 0.14, this.ctx.currentTime, 0.02);
       }
     };
 
     /* =========================================================================
-       6. WAKE LOCK & MEDIA SESSION
+       7. WAKE LOCK & MEDIA SESSION
        ========================================================================= */
     const requestWakeLock = async () => {
       if (!('wakeLock' in navigator)) return;
@@ -2034,7 +2547,7 @@
     };
 
     /* =========================================================================
-       7. OFFLINE SEAMLESS-LOOP WAV EXPORTER (3s EQUAL-POWER CROSSFADE)
+       8. OFFLINE SEAMLESS-LOOP WAV EXPORTER
        ========================================================================= */
     const encodeWav16Stereo = (L, R, sr) => {
       const n = L.length, bytes = n * 4, buf = new ArrayBuffer(44 + bytes), v = new DataView(buf);
@@ -2080,30 +2593,34 @@
         const bufs = createBuffers(off);
 
         const mixBus = off.createGain();
-        const eqL = off.createBiquadFilter(); eqL.type = 'lowshelf'; eqL.frequency.value = 150; eqL.gain.value = state.eq.low;
+        const eqL = off.createBiquadFilter(); eqL.type = 'lowshelf'; eqL.frequency.value = 180; eqL.gain.value = state.eq.low;
         const eqM = off.createBiquadFilter(); eqM.type = 'peaking'; eqM.frequency.value = 1200; eqM.Q.value = 1.0; eqM.gain.value = state.eq.mid;
         const eqH = off.createBiquadFilter(); eqH.type = 'highshelf'; eqH.frequency.value = 5500; eqH.gain.value = state.eq.high;
 
-        const n1 = off.createBiquadFilter(), n2 = off.createBiquadFilter();
+        const n1 = off.createBiquadFilter(), n2 = off.createBiquadFilter(), foc = off.createBiquadFilter();
         const f = clamp(state.tinnitusFreq, 200, Math.min(14500, sr * 0.45));
-        const q = bwToQ(state.filter.bw);
+        const q = clamp(state.filter.q, 1.0, 30.0);
+
+        n1.type = 'peaking'; n1.gain.value = 0;
+        n2.type = 'peaking'; n2.gain.value = 0;
+        foc.type = 'peaking'; foc.gain.value = 0;
+
         if (state.filter.mode === 'notch') {
-          n1.type = 'notch'; n2.type = 'notch';
-          n1.frequency.value = f; n2.frequency.value = f; n1.Q.value = q; n2.Q.value = q;
+          n1.type = 'notch'; n1.frequency.value = f; n1.Q.value = q;
+          if (state.filter.stages === 2) {
+            n2.type = 'notch'; n2.frequency.value = f; n2.Q.value = q;
+          }
         } else if (state.filter.mode === 'focus') {
-          n1.type = 'peaking'; n2.type = 'peaking';
-          n1.frequency.value = f; n2.frequency.value = f; n1.Q.value = q; n2.Q.value = q;
-          n1.gain.value = 4.5; n2.gain.value = 4.5;
-        } else {
-          n1.type = 'peaking'; n2.type = 'peaking'; n1.gain.value = 0; n2.gain.value = 0;
+          foc.type = 'peaking'; foc.frequency.value = f; foc.Q.value = q;
+          foc.gain.value = clamp(9.5 - Math.log2(q) * 1.4, 3.0, 9.0);
         }
 
+        const outG = off.createGain(); outG.gain.value = Math.max(0.3, state.masterVol);
         const lim = off.createDynamicsCompressor();
         lim.threshold.value = -6; lim.knee.value = 12; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.15;
-        const outG = off.createGain(); outG.gain.value = Math.max(0.3, state.masterVol);
 
-        mixBus.connect(eqL); eqL.connect(eqM); eqM.connect(eqH); eqH.connect(n1);
-        n1.connect(n2); n2.connect(lim); lim.connect(outG); outG.connect(off.destination);
+        mixBus.connect(eqL); eqL.connect(eqM); eqM.connect(eqH);
+        eqH.connect(n1); n1.connect(n2); n2.connect(foc); foc.connect(outG); outG.connect(lim); lim.connect(off.destination);
 
         for (const l of state.layers) buildLayerGraph(off, mixBus, l, bufs, state.tinnitusFreq, total);
 
@@ -2161,29 +2678,68 @@
     };
 
     /* =========================================================================
-       8. PRESETS & STORAGE
+       9. BACKUP & RESTORE JSON
        ========================================================================= */
-    const loadStorage = () => {
-      try {
-        const p = localStorage.getItem(PRESETS_KEY);
-        if (p) state.customPresets = JSON.parse(p);
-        const f = Number(localStorage.getItem(FREQ_KEY));
-        if (f >= 500 && f <= 14000) {
-          state.tinnitusFreq = f;
-          state.finder.freq = f;
-        }
-      } catch (_) {}
-    };
-    const savePresets = () => { try { localStorage.setItem(PRESETS_KEY, JSON.stringify(state.customPresets)); } catch (_) {} };
-    const saveFreq = () => { try { localStorage.setItem(FREQ_KEY, String(Math.round(state.tinnitusFreq))); } catch (_) {} };
+    const buildBackupPayload = () => JSON.stringify({
+      app: 'QuieteLab',
+      version: 4,
+      exportedAt: new Date().toISOString(),
+      settings: {
+        tinnitusFreq: Math.round(state.tinnitusFreq),
+        filter: state.filter,
+        eq: state.eq
+      },
+      customPresets: state.customPresets
+    }, null, 2);
 
+    const importBackupString = (rawStr) => {
+      try {
+        const parsed = JSON.parse(rawStr);
+        let list = [];
+        if (Array.isArray(parsed)) list = parsed;
+        else if (parsed && typeof parsed === 'object') {
+          list = parsed.customPresets || parsed.presets || parsed.savedMixes || [];
+          const st = parsed.settings || parsed;
+          if (st.tinnitusFreq >= 500 && st.tinnitusFreq <= 14000) {
+            state.tinnitusFreq = st.tinnitusFreq;
+            state.finder.freq = st.tinnitusFreq;
+          }
+          if (st.filter) {
+            state.filter.mode = ['off', 'notch', 'focus'].includes(st.filter.mode) ? st.filter.mode : state.filter.mode;
+            state.filter.q = clamp(Number(st.filter.q) || state.filter.q, 1.0, 30.0);
+            state.filter.stages = st.filter.stages === 1 ? 1 : 2;
+          }
+          saveV4Settings();
+          engine.retuneAll();
+          updateFrequenzeUI();
+        }
+        const added = mergePresetsUnique(list);
+        renderOrbs();
+        showToast(added > 0 ? `Importati ${added} mix dal backup!` : 'Impostazioni aggiornate (nessun nuovo mix)');
+      } catch (_) {
+        showToast('Codice JSON non valido');
+      }
+    };
+
+    const updateBackupBadge = () => {
+      const n = state.customPresets.length;
+      document.getElementById('backupCountBadge').textContent = `${n} ${n === 1 ? 'mix' : 'mix'} salvati`;
+    };
+
+    /* =========================================================================
+       10. PRESETS & UI RENDERING
+       ========================================================================= */
     const applyPreset = (p, autoPlay = true) => {
       state.currentPresetId = p.id;
       state.currentMixName = p.name;
       state.layers = p.layers.map(l => ({ ...l, uid: uidGen() }));
       state.expandedUid = state.layers[0] ? state.layers[0].uid : null;
       if (p.filter) {
-        state.filter = { mode: p.filter.mode, bw: p.filter.bw ?? 1.0 };
+        state.filter = {
+          mode: p.filter.mode || 'off',
+          q: clamp(Number(p.filter.q) || 2.9, 1.0, 30.0),
+          stages: p.filter.stages === 1 ? 1 : 2
+        };
         engine.updateMasterFilter();
       }
       if (engine.ctx) engine.syncLayers();
@@ -2194,9 +2750,6 @@
       updateExportUI();
     };
 
-    /* =========================================================================
-       9. UI RENDERING
-       ========================================================================= */
     const renderOrbs = () => {
       const grid = document.getElementById('orbGrid');
       grid.innerHTML = '';
@@ -2210,11 +2763,15 @@
 
         const btn = document.createElement('button');
         btn.className = 'orb' + (isPlay ? ' playing' : '');
-        const tag = p.badge || (p.filter && p.filter.mode !== 'off' ? p.filter.mode : null);
+
+        const tags = [];
+        if (p.filter && p.filter.mode !== 'off') tags.push({ txt: p.filter.mode, cls: '' });
+        if (p.layers.some(l => l.soundId.startsWith('fractal_'))) tags.push({ txt: 'Frattali', cls: 'cyan' });
+
         btn.innerHTML = `
           <span class="orb-name">${p.name}</span>
           <span class="orb-meta">${p.layers.length} ${p.layers.length === 1 ? 'livello' : 'livelli'}</span>
-          ${tag ? `<span class="orb-tag">${tag}</span>` : ''}
+          ${tags.length ? `<div class="orb-tags">${tags.map(t => `<span class="orb-tag ${t.cls}">${t.txt}</span>`).join('')}</div>` : ''}
         `;
         btn.addEventListener('click', () => {
           if (isCurr) engine.setPlaying(!state.isPlaying);
@@ -2228,7 +2785,7 @@
           del.addEventListener('click', (e) => {
             e.stopPropagation();
             state.customPresets = state.customPresets.filter(x => x.id !== p.id);
-            savePresets(); renderOrbs(); showToast('Paesaggio eliminato');
+            saveV4Presets(); renderOrbs(); showToast('Paesaggio eliminato');
           });
           wrap.appendChild(del);
         }
@@ -2252,8 +2809,9 @@
         const existing = state.layers.find(l => l.soundId === s.id);
         const tile = document.createElement('button');
         tile.className = 'sound-tile' + (existing ? ' active' : '');
+        const bHtml = s.badge ? `<span class="tile-badge ${s.badge === 'FRAT' ? 'teal' : ''}">${s.badge}</span>` : '';
         tile.innerHTML = `
-          ${s.cal ? '<span class="tile-cal">Calibrato</span>' : ''}
+          ${bHtml}
           <span class="tile-ico">${ICONS[s.ico]}</span>
           <span class="tile-name">${s.name}</span>
         `;
@@ -2287,10 +2845,12 @@
 
       state.layers.forEach(l => {
         const meta = SOUND_CATALOG.find(s => s.id === l.soundId);
+        if (!meta) return;
         const isExp = state.expandedUid === l.uid;
         const card = document.createElement('div');
         card.className = 'layer-card' + (isExp ? ' expanded' : '');
-        const panTxt = Math.round(l.pan * 100) === 0 ? 'Centro' : (l.pan < 0 ? `Sinistra ${Math.abs(Math.round(l.pan * 100))}%` : `Destra ${Math.round(l.pan * 100)}%`);
+        const panPct = Math.round(l.pan * 100);
+        const panTxt = panPct === 0 ? 'Centro' : (panPct < 0 ? `Sinistra ${Math.abs(panPct)}%` : `Destra ${panPct}%`);
 
         card.innerHTML = `
           <div class="layer-top">
@@ -2326,35 +2886,35 @@
             </div>
             <div class="slider-row">
               <div class="slider-label"><span>Taglio Bassi (HPF)</span><span class="slider-val v-hpf">${Math.round(l.hpf)} Hz</span></div>
-              <input class="i-hpf" type="range" min="0" max="1000" value="${invLog(l.hpf, 20, 4000)}" />
+              <input class="i-hpf" type="range" min="0" max="1000" value="${invLog(l.hpf, 20, 8000)}" />
             </div>
             <div class="slider-row">
               <div class="slider-label"><span>Taglio Alti (LPF)</span><span class="slider-val v-lpf">${Math.round(l.lpf)} Hz</span></div>
-              <input class="i-lpf" type="range" min="0" max="1000" value="${invLog(l.lpf, 300, 16000)}" />
+              <input class="i-lpf" type="range" min="0" max="1000" value="${invLog(l.lpf, 150, 18000)}" />
             </div>
             <div class="slider-row">
               <div class="slider-label"><span>Risonanza (Q)</span><span class="slider-val v-q">${l.q.toFixed(1)}</span></div>
-              <input class="i-q" type="range" min="5" max="120" value="${Math.round(l.q * 10)}" />
+              <input class="i-q" type="range" min="5" max="100" value="${Math.round(l.q * 10)}" />
             </div>
             <div class="mod-box">
               <div class="slider-label" style="margin-bottom:6px;"><span style="color:var(--teal);font-weight:600;">Modulazione / Vibrazione</span></div>
               <div class="seg-group" style="margin-bottom:10px;">
-                <button data-mm="off" class="seg-btn mm-btn ${l.modMode === 'off' ? 'active' : ''}">Off</button>
+                <button data-mm="off" class="seg-btn mm-btn ${l.modMode === 'off' ? 'active' : ''}">Nessuna</button>
                 <button data-mm="gain" class="seg-btn mm-btn ${l.modMode === 'gain' ? 'active' : ''}">Volume</button>
                 <button data-mm="filter" class="seg-btn mm-btn ${l.modMode === 'filter' ? 'active' : ''}">Filtro</button>
               </div>
               <div class="slider-row">
                 <div class="slider-label"><span>Frequenza LFO</span><span class="slider-val v-mr">${l.modRate.toFixed(2)} Hz</span></div>
-                <input class="i-mr" type="range" min="0" max="1000" value="${invLog(l.modRate, 0.05, 15)}" />
+                <input class="i-mr" type="range" min="0" max="1000" value="${invLog(l.modRate, 0.05, 20)}" />
               </div>
               <div class="slider-row">
-                <div class="slider-label"><span>Intensità</span><span class="slider-val v-md">${l.modDepth}%</span></div>
+                <div class="slider-label"><span>Profondità</span><span class="slider-val v-md">${l.modDepth}%</span></div>
                 <input class="i-md" type="range" min="0" max="100" value="${l.modDepth}" />
               </div>
             </div>
             <div class="slider-row">
-              <div class="slider-label"><span>Bilanciamento Stereo</span><span class="slider-val v-pan">${panTxt}</span></div>
-              <input class="i-pan" type="range" min="-100" max="100" value="${Math.round(l.pan * 100)}" />
+              <div class="slider-label"><span>Bilanciamento Stereo (Orecchio S/D)</span><span class="slider-val v-pan">${panTxt}</span></div>
+              <input class="i-pan" type="range" min="-100" max="100" value="${panPct}" />
             </div>
           `;
 
@@ -2362,10 +2922,10 @@
             l.vol = Number(e.target.value); det.querySelector('.v-vol').textContent = `${l.vol}%`; engine.updateLayer(l);
           });
           det.querySelector('.i-hpf').addEventListener('input', (e) => {
-            l.hpf = logVal(Number(e.target.value), 20, 4000); det.querySelector('.v-hpf').textContent = `${Math.round(l.hpf)} Hz`; engine.updateLayer(l);
+            l.hpf = logVal(Number(e.target.value), 20, 8000); det.querySelector('.v-hpf').textContent = `${Math.round(l.hpf)} Hz`; engine.updateLayer(l);
           });
           det.querySelector('.i-lpf').addEventListener('input', (e) => {
-            l.lpf = logVal(Number(e.target.value), 300, 16000); det.querySelector('.v-lpf').textContent = `${Math.round(l.lpf)} Hz`; engine.updateLayer(l);
+            l.lpf = logVal(Number(e.target.value), 150, 18000); det.querySelector('.v-lpf').textContent = `${Math.round(l.lpf)} Hz`; engine.updateLayer(l);
           });
           det.querySelector('.i-q').addEventListener('input', (e) => {
             l.q = Number(e.target.value) / 10; det.querySelector('.v-q').textContent = l.q.toFixed(1); engine.updateLayer(l);
@@ -2374,7 +2934,7 @@
             l.modMode = b.dataset.mm; engine.updateLayer(l); renderMixer();
           }));
           det.querySelector('.i-mr').addEventListener('input', (e) => {
-            l.modRate = logVal(Number(e.target.value), 0.05, 15); det.querySelector('.v-mr').textContent = `${l.modRate.toFixed(2)} Hz`; engine.updateLayer(l);
+            l.modRate = logVal(Number(e.target.value), 0.05, 20); det.querySelector('.v-mr').textContent = `${l.modRate.toFixed(2)} Hz`; engine.updateLayer(l);
           });
           det.querySelector('.i-md').addEventListener('input', (e) => {
             l.modDepth = Number(e.target.value); det.querySelector('.v-md').textContent = `${l.modDepth}%`; engine.updateLayer(l);
@@ -2403,19 +2963,30 @@
       document.getElementById('headerSub').textContent = `Calibrato: ${Math.round(state.tinnitusFreq)} Hz`;
 
       document.querySelectorAll('.ear-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.ear) === state.finder.ear));
+      document.querySelectorAll('.twave-btn').forEach(b => b.classList.toggle('active', b.dataset.twave === state.finder.wave));
       document.querySelectorAll('.fmode-btn').forEach(b => {
         b.classList.remove('active', 'active-amber');
         if (b.dataset.fmode === state.filter.mode) b.classList.add(state.filter.mode === 'off' ? 'active' : 'active-amber');
       });
-      document.querySelectorAll('.bw-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.bw) === state.filter.bw));
 
-      const bwBox = document.getElementById('bwBox');
-      bwBox.style.opacity = state.filter.mode === 'off' ? '0.45' : '1';
-      bwBox.style.pointerEvents = state.filter.mode === 'off' ? 'none' : 'auto';
+      const q = state.filter.q;
+      document.getElementById('valFilterQ').textContent = `Q ${q.toFixed(1)}`;
+      document.getElementById('ctrlFilterQ').value = Math.round(q * 10);
+      document.querySelectorAll('.q-chip').forEach(c => {
+        c.classList.toggle('active', Math.abs(Number(c.dataset.q) - q) < 0.25);
+      });
+      document.querySelectorAll('.stage-btn').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.stages) === state.filter.stages);
+      });
+
+      const wrap = document.getElementById('filterControlsWrap');
+      wrap.style.opacity = state.filter.mode === 'off' ? '0.42' : '1';
+      wrap.style.pointerEvents = state.filter.mode === 'off' ? 'none' : 'auto';
+      document.getElementById('notchDepthRow').style.display = state.filter.mode === 'notch' ? 'block' : 'none';
 
       const f0 = Math.round(state.tinnitusFreq);
-      const lo = Math.round(f0 / Math.pow(2, state.filter.bw / 2));
-      const hi = Math.round(f0 * Math.pow(2, state.filter.bw / 2));
+      const { oct, lo, hi } = qToBandHz(f0, q);
+      const halfSpan = Math.round((hi - lo) / 2);
       const exp = document.getElementById('filterExplain');
       const badge = document.getElementById('badgeNotch');
       const spSt = document.getElementById('specStatus');
@@ -2425,33 +2996,42 @@
         badge.style.display = 'none';
         spSt.textContent = 'Lineare';
       } else if (state.filter.mode === 'notch') {
-        exp.innerHTML = `<strong>Notch attivo (${lo} – ${hi} Hz):</strong> scava un "buco" attorno a ${f0} Hz per stimolare l'inibizione laterale dei neuroni vicini.`;
+        exp.innerHTML = `<strong>Taglio Notch: ${lo} Hz – ${hi} Hz (±${halfSpan} Hz)</strong><br/>Larghezza: ${oct.toFixed(2)} ottave · Q ${q.toFixed(1)} · ${state.filter.stages === 2 ? '2 stadi in cascata (profondo)' : '1 stadio'}.`;
         badge.style.display = 'inline-block';
-        badge.textContent = `Notch ${f0}Hz`;
-        spSt.textContent = `Notch ${f0} Hz`;
+        badge.textContent = `Notch Q${q.toFixed(0)}`;
+        spSt.textContent = `Notch ${f0} Hz (Q ${q.toFixed(1)})`;
       } else {
-        exp.innerHTML = `<strong>Focus attivo (${lo} – ${hi} Hz):</strong> enfatizza dolcemente (+9 dB) la fascia attorno a ${f0} Hz per mascheramento mirato.`;
+        exp.innerHTML = `<strong>Enfasi Focus: ${lo} Hz – ${hi} Hz (±${halfSpan} Hz)</strong><br/>Larghezza: ${oct.toFixed(2)} ottave · Q ${q.toFixed(1)} · Guadagno protetto automatico.`;
         badge.style.display = 'inline-block';
         badge.textContent = `Focus ${f0}Hz`;
-        spSt.textContent = `Focus ${f0} Hz`;
+        spSt.textContent = `Focus ${f0} Hz (Q ${q.toFixed(1)})`;
       }
+
+      // Sync EQ sliders
+      ['Low', 'Mid', 'High'].forEach(k => {
+        const val = state.eq[k.toLowerCase()];
+        document.getElementById(`ctrlEq${k}`).value = val;
+        document.getElementById(`valEq${k}`).textContent = `${val > 0 ? '+' : ''}${val} dB`;
+      });
     };
 
     const updateExportUI = () => {
       document.getElementById('exportMixName').textContent = state.currentMixName;
       const mb = (state.exportCfg.durSec * state.exportCfg.sampleRate * 4) / (1024 * 1024);
       document.getElementById('exportSizeEst').textContent = `~${mb.toFixed(1)} MB`;
+      updateBackupBadge();
     };
 
     const updatePlayerUI = () => {
       document.getElementById('miniTitle').textContent = state.currentMixName;
       document.getElementById('miniVolVal').textContent = `${Math.round(state.masterVol * 100)}%`;
+      document.getElementById('ctrlMasterVol').value = Math.round(state.masterVol * 100);
       document.getElementById('icoPlay').style.display = state.isPlaying ? 'none' : 'block';
       document.getElementById('icoPause').style.display = state.isPlaying ? 'block' : 'none';
     };
 
     /* =========================================================================
-       10. SPECTRUM CANVAS (200Hz - 14kHz LOGARITHMIC)
+       11. SPECTRUM CANVAS (DYNAMIC SURGICAL BAND VISUALIZATION)
        ========================================================================= */
     const canvas = document.getElementById('spectrumCanvas');
     const cctx = canvas.getContext('2d');
@@ -2474,11 +3054,10 @@
       const minF = 200, maxF = 14000;
       const fToX = (f) => ((Math.log(clamp(f, minF, maxF)) - Math.log(minF)) / (Math.log(maxF) - Math.log(minF))) * w;
 
-      // Shaded Notch/Focus band
       if (state.filter.mode !== 'off') {
-        const loX = fToX(state.tinnitusFreq / Math.pow(2, state.filter.bw / 2));
-        const hiX = fToX(state.tinnitusFreq * Math.pow(2, state.filter.bw / 2));
-        cctx.fillStyle = state.filter.mode === 'notch' ? 'rgba(245, 158, 11, 0.14)' : 'rgba(45, 212, 191, 0.14)';
+        const { lo, hi } = qToBandHz(state.tinnitusFreq, state.filter.q);
+        const loX = fToX(lo), hiX = fToX(hi);
+        cctx.fillStyle = state.filter.mode === 'notch' ? 'rgba(245, 158, 11, 0.20)' : 'rgba(45, 212, 191, 0.20)';
         cctx.fillRect(loX, 0, Math.max(2, hiX - loX), h);
       }
 
@@ -2495,7 +3074,7 @@
 
         cctx.beginPath();
         cctx.moveTo(0, h);
-        const steps = 84;
+        const steps = 96;
         for (let i = 0; i <= steps; i++) {
           const f = minF * Math.pow(maxF / minF, i / steps);
           const bin = Math.min(bins - 1, Math.round((f / nyq) * bins));
@@ -2508,7 +3087,6 @@
         cctx.fill();
       }
 
-      // Glowing amber marker at calibrated tinnitusFreq
       const mx = fToX(state.tinnitusFreq);
       cctx.strokeStyle = '#f59e0b';
       cctx.lineWidth = 2 * window.devicePixelRatio;
@@ -2518,7 +3096,7 @@
     };
 
     /* =========================================================================
-       11. TIMER & OLED NIGHT MODE
+       12. TIMER & OLED DOUBLE-TAP OVERLAY
        ========================================================================= */
     const fmtSec = (s) => {
       const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
@@ -2568,8 +3146,17 @@
     };
     setInterval(updateOledClock, 15000);
 
+    let lastOledTap = 0;
+    document.getElementById('oledOverlay').addEventListener('click', () => {
+      const now = Date.now();
+      if (now - lastOledTap < 360) {
+        document.getElementById('oledOverlay').classList.remove('open');
+      }
+      lastOledTap = now;
+    });
+
     /* =========================================================================
-       12. EVENTS
+       13. EVENT BINDINGS
        ========================================================================= */
     const switchTab = (tab) => {
       state.activeTab = tab;
@@ -2579,6 +3166,10 @@
       if (tab === 'esporta') updateExportUI();
     };
     document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    document.getElementById('btnCloseRecovery').addEventListener('click', () => {
+      document.getElementById('recoveryBanner').classList.remove('show');
+    });
 
     document.getElementById('btnWakeToggle').addEventListener('click', () => {
       state.wakeWanted = !state.wakeWanted;
@@ -2617,12 +3208,12 @@
     document.getElementById('btnConfirmSave').addEventListener('click', () => {
       const name = document.getElementById('inputMixName').value.trim() || `Mix ${state.customPresets.length + 1}`;
       const np = {
-        id: 'c-' + Date.now(), name, custom: true, badge: state.filter.mode !== 'off' ? state.filter.mode.toUpperCase() : null,
+        id: 'c-' + Date.now(), name, custom: true,
         filter: { ...state.filter },
         layers: state.layers.map(({ uid, ...rest }) => rest)
       };
       state.customPresets.push(np);
-      savePresets();
+      saveV4Presets();
       state.currentPresetId = np.id; state.currentMixName = name;
       document.getElementById('saveModal').classList.remove('open');
       renderOrbs(); updatePlayerUI(); updateExportUI();
@@ -2631,9 +3222,6 @@
 
     // Frequenze
     document.getElementById('btnFinderToggle').addEventListener('click', () => engine.toggleFinder());
-    document.getElementById('chkPauseDuringTest').addEventListener('change', (e) => {
-      state.finder.pauseMix = e.target.checked;
-    });
     document.getElementById('ctrlFinderHz').addEventListener('input', (e) => {
       state.finder.freq = logVal(Number(e.target.value), 500, 14000);
       updateFrequenzeUI(); engine.updateFinder();
@@ -2654,6 +3242,11 @@
       state.finder.ear = Number(b.dataset.ear);
       updateFrequenzeUI(); engine.updateFinder();
     }));
+    document.querySelectorAll('.twave-btn').forEach(b => b.addEventListener('click', () => {
+      state.finder.wave = b.dataset.twave;
+      updateFrequenzeUI();
+      if (state.finder.on) engine.startFinderNodes();
+    }));
     document.getElementById('ctrlFinderVol').addEventListener('input', (e) => {
       state.finder.vol = Number(e.target.value) / 100;
       document.getElementById('valFinderVol').textContent = `${e.target.value}%`;
@@ -2661,7 +3254,7 @@
     });
     document.getElementById('btnApplyFinder').addEventListener('click', () => {
       state.tinnitusFreq = Math.round(state.finder.freq);
-      saveFreq();
+      saveV4Settings();
       engine.retuneAll();
       updateFrequenzeUI();
       showToast(`Calibrato a ${state.tinnitusFreq} Hz`);
@@ -2669,11 +3262,19 @@
 
     document.querySelectorAll('.fmode-btn').forEach(b => b.addEventListener('click', () => {
       state.filter.mode = b.dataset.fmode;
-      engine.updateMasterFilter(); updateFrequenzeUI();
+      saveV4Settings(); engine.updateMasterFilter(); updateFrequenzeUI();
     }));
-    document.querySelectorAll('.bw-btn').forEach(b => b.addEventListener('click', () => {
-      state.filter.bw = Number(b.dataset.bw);
-      engine.updateMasterFilter(); updateFrequenzeUI();
+    document.querySelectorAll('.q-chip').forEach(c => c.addEventListener('click', () => {
+      state.filter.q = Number(c.dataset.q);
+      saveV4Settings(); engine.updateMasterFilter(); updateFrequenzeUI();
+    }));
+    document.getElementById('ctrlFilterQ').addEventListener('input', (e) => {
+      state.filter.q = Number(e.target.value) / 10;
+      saveV4Settings(); engine.updateMasterFilter(); updateFrequenzeUI();
+    });
+    document.querySelectorAll('.stage-btn').forEach(b => b.addEventListener('click', () => {
+      state.filter.stages = Number(b.dataset.stages);
+      saveV4Settings(); engine.updateMasterFilter(); updateFrequenzeUI();
     }));
 
     ['Low', 'Mid', 'High'].forEach(k => {
@@ -2681,19 +3282,15 @@
       document.getElementById(`ctrlEq${k}`).addEventListener('input', (e) => {
         state.eq[lk] = Number(e.target.value);
         document.getElementById(`valEq${k}`).textContent = `${state.eq[lk] > 0 ? '+' : ''}${state.eq[lk]} dB`;
-        engine.updateEQ();
+        saveV4Settings(); engine.updateEQ();
       });
     });
     document.getElementById('btnResetEq').addEventListener('click', () => {
       state.eq = { low: 0, mid: 0, high: 0 };
-      ['Low', 'Mid', 'High'].forEach(k => {
-        document.getElementById(`ctrlEq${k}`).value = 0;
-        document.getElementById(`valEq${k}`).textContent = '0 dB';
-      });
-      engine.updateEQ();
+      saveV4Settings(); engine.updateEQ(); updateFrequenzeUI();
     });
 
-    // Export
+    // Export WAV
     document.querySelectorAll('.dur-btn').forEach(b => b.addEventListener('click', () => {
       state.exportCfg.durSec = Number(b.dataset.dur);
       document.querySelectorAll('.dur-btn').forEach(x => x.classList.toggle('active', x === b));
@@ -2712,6 +3309,58 @@
         try { await navigator.share({ files: [file], title: state.currentMixName }); return; } catch (_) {}
       }
       document.getElementById('btnDownloadWav').click();
+    });
+
+    // Backup & Restore JSON
+    document.getElementById('btnExportJson').addEventListener('click', async () => {
+      const json = buildBackupPayload();
+      const blob = new Blob([json], { type: 'application/json' });
+      const file = new File([blob], 'QuieteLab_Backup.json', { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: 'Quiete Lab Backup' }); return; } catch (_) {}
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'QuieteLab_Backup.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast('File Backup .json scaricato');
+    });
+
+    document.getElementById('btnCopyJson').addEventListener('click', () => {
+      const json = buildBackupPayload();
+      const ta = document.createElement('textarea');
+      ta.value = json;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Codice Backup copiato negli appunti!');
+      } catch (_) {
+        document.getElementById('importJsonText').value = json;
+        showToast('Backup inserito nel riquadro qui sotto');
+      }
+      ta.remove();
+    });
+
+    document.getElementById('btnScanLegacy').addEventListener('click', () => migrateLegacyLocalStorage(true));
+
+    document.getElementById('btnImportText').addEventListener('click', () => {
+      const txt = document.getElementById('importJsonText').value.trim();
+      if (!txt) { showToast('Incolla prima un codice JSON'); return; }
+      importBackupString(txt);
+    });
+
+    document.getElementById('btnImportFileBtn').addEventListener('click', () => {
+      document.getElementById('importFileInput').click();
+    });
+    document.getElementById('importFileInput').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => importBackupString(String(reader.result || ''));
+      reader.readAsText(f);
+      e.target.value = '';
     });
 
     // Player, Timer, OLED
@@ -2738,13 +3387,13 @@
     };
     document.getElementById('btnOled').addEventListener('click', openOled);
     document.getElementById('btnOledFromTimer').addEventListener('click', openOled);
-    document.getElementById('btnExitOled').addEventListener('click', () => document.getElementById('oledOverlay').classList.remove('open'));
 
     /* =========================================================================
-       13. BOOTSTRAP
+       14. BOOTSTRAP
        ========================================================================= */
     initIOSKeepAlive();
-    loadStorage();
+    loadV4Storage();
+    migrateLegacyLocalStorage(false);
     applyPreset(DEFAULT_PRESETS[0], false);
     drawSpectrum();
   })();
